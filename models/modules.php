@@ -51,8 +51,65 @@
 													bm.module_name,
 													bm.module_description,
 													bm.mvc_route,
-													bm.image_file
+													bm.image_file,
+													bm.active
 											FROM base_modules bm");
+		}
+		function get_module($module_id)
+		{
+			$module_id = $this->DataBase->formatear($module_id);
+			return $this->DataBase->query("SELECT 	bm.module_id,
+													bm.module_name,
+													bm.module_description,
+													bm.mvc_route,
+													bm.image_file,
+													bm.active
+											FROM base_modules bm
+											WHERE bm.module_id = '".$module_id."'");
+		}
+		function create_module($module_name, $module_description, $mvc_route, $image_file, $active)
+		{
+			$module_name 		= $this->DataBase->formatear(trim($module_name));
+			$module_description = $this->DataBase->formatear(trim($module_description));
+			$mvc_route 			= $this->DataBase->formatear(trim($mvc_route));
+			$image_file 		= $this->DataBase->formatear(trim($image_file));
+			$active 			= $this->DataBase->formatear($active);
+
+			return $this->DataBase->query("INSERT INTO base_modules (module_name, module_description, mvc_route, image_file, active)
+											VALUES ('".$module_name."', '".$module_description."', '".$mvc_route."', '".$image_file."', '".$active."');");
+		}
+		function update_module($module_id, $module_name, $module_description, $mvc_route, $image_file, $active)
+		{
+			$module_id 			= $this->DataBase->formatear($module_id);
+			$module_name 		= $this->DataBase->formatear(trim($module_name));
+			$module_description = $this->DataBase->formatear(trim($module_description));
+			$mvc_route 			= $this->DataBase->formatear(trim($mvc_route));
+			$image_file 		= $this->DataBase->formatear(trim($image_file));
+			$active 			= $this->DataBase->formatear($active);
+
+			$this->DataBase->query("UPDATE base_modules
+										SET module_name = '".$module_name."',
+											module_description = '".$module_description."',
+											mvc_route = '".$mvc_route."',
+											image_file = '".$image_file."',
+											active = '".$active."'
+										WHERE module_id = '".$module_id."';");
+			return 1;
+		}
+		function set_module_active($module_id, $active)
+		{
+			$module_id = $this->DataBase->formatear($module_id);
+			$active = $this->DataBase->formatear($active);
+			$this->DataBase->query("UPDATE base_modules SET active = '".$active."' WHERE module_id = '".$module_id."';");
+			return 1;
+		}
+		function delete_module($module_id)
+		{
+			$module_id = $this->DataBase->formatear($module_id);
+			$this->DataBase->query("DELETE FROM users_modules WHERE module_id = '".$module_id."';");
+			$this->DataBase->query("DELETE FROM module_menus WHERE module_id = '".$module_id."';");
+			$this->DataBase->query("DELETE FROM base_modules WHERE module_id = '".$module_id."';");
+			return 1;
 		}
 		function menus_list()
 		{

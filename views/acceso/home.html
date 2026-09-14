@@ -229,10 +229,7 @@
 				onclick="select_module_button(this); load_module('{MVC_ROUTE}','contenido','{MODULE_ID}');">
 				<span class="module-button-bar absolute left-0 top-1/2 h-0 w-[3px] -translate-y-1/2 rounded-r-full bg-blue-400 transition-all duration-200"></span>
 				<span class="module-button-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] shadow-inner transition-all duration-150">
-					<img src="assets/images/module_images/{IMAGE_FILE}" alt=""
-						class="h-5 w-5 shrink-0 rounded object-contain"
-						onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
-					<i class='bx bx-grid-alt hidden shrink-0 items-center justify-center text-lg text-blue-300'></i>
+					{MODULE_ICON}
 				</span>
 				<span class="min-w-0 flex-1 truncate">{MODULE_DESCRIPTION}</span>
 				<i class='module-button-chevron bx bx-chevron-right shrink-0 text-base text-blue-300 opacity-0 transition-all duration-150'></i>

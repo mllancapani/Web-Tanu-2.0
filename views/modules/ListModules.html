@@ -8,19 +8,48 @@
 				<th class="px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Descripción</th>
 				<th class="px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Ruta MVC</th>
 				<th class="px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Ícono</th>
+				<th class="px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Estado</th>
+				<th class="px-3 py-2.5 text-right text-xs font-semibold uppercase tracking-wide text-slate-500">Acciones</th>
 			</tr>
 		</thead>
 		<tbody class="divide-y divide-blue-100 bg-blue-50">
 			<!-- START BLOCK : list -->
-			<tr class="hover:bg-blue-100/70">
+			<tr class="{FILA_OPACA} hover:bg-blue-100/70">
 				<td class="px-3 py-2.5 text-slate-400">{NRO}</td>
 				<td class="px-3 py-2.5 text-slate-500">{MODULE_ID}</td>
 				<td class="px-3 py-2.5 font-medium text-blue-950">{MODULE_NAME}</td>
 				<td class="px-3 py-2.5 text-slate-500">{MODULE_DESCRIPTION}</td>
 				<td class="px-3 py-2.5 text-slate-500"><code class="rounded bg-blue-100 px-1.5 py-0.5 text-xs text-blue-800">{MVC_ROUTE}</code></td>
 				<td class="px-3 py-2.5 text-slate-500">{IMAGE_FILE}</td>
+				<td class="px-3 py-2.5">{ESTADO_BADGE}</td>
+				<td class="px-3 py-2.5">
+					<div class="flex items-center justify-end gap-1">
+						<button type="button" title="Editar" onclick="abrir_modal_editar_modulo('{MODULE_ID}');"
+							class="rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-blue-600">
+							<i class='bx bx-edit-alt text-base'></i>
+						</button>
+						<button type="button" title="{ESTADO_ACCION_TITULO}" onclick="cambiar_estado_modulo('{MODULE_ID}','{ESTADO_ACCION_VALOR}');"
+							class="rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-emerald-600">
+							<i class='{ESTADO_ACCION_ICONO} text-base'></i>
+						</button>
+						<button type="button" title="Eliminar" onclick="eliminar_modulo('{MODULE_ID}');"
+							class="rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-rose-600">
+							<i class='bx bx-trash text-base'></i>
+						</button>
+					</div>
+				</td>
 			</tr>
 			<!-- END BLOCK : list -->
 		</tbody>
 	</table>
 </div>
+
+<div id="mod_lista_vacia" class="hidden py-10 text-center text-sm text-slate-400">
+	No se encontraron módulos.
+</div>
+
+<script>
+	if ($('#listado_modulos tbody tr').length === 0) {
+		$('#mod_lista_vacia').removeClass('hidden');
+	}
+</script>

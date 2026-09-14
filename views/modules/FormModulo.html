@@ -1,0 +1,76 @@
+<form id="form_modulo" onsubmit="return guardar_modulo(event);" class="flex flex-col">
+	<div class="flex items-center justify-between border-b border-blue-200 px-5 py-4">
+		<h3 class="text-base font-semibold text-blue-950">{TITULO_FORM}</h3>
+		<button type="button" onclick="cerrar_modal_modulo();" class="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+			<i class='bx bx-x text-xl'></i>
+		</button>
+	</div>
+
+	<div class="max-h-[65vh] overflow-y-auto px-5 py-4">
+		<input type="hidden" id="f_module_id" name="module_id" value="{MODULE_ID}">
+
+		<div class="grid grid-cols-1 gap-4">
+			<div>
+				<label class="mb-1 block text-xs font-medium text-slate-600">Nombre *</label>
+				<input type="text" id="f_module_name" name="module_name" value="{MODULE_NAME}" required
+					class="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+				<p class="mt-1 text-xs text-slate-400">Nombre corto, es lo que se muestra en el menú lateral.</p>
+			</div>
+
+			<div>
+				<label class="mb-1 block text-xs font-medium text-slate-600">Descripción</label>
+				<textarea id="f_module_description" name="module_description" rows="2"
+					class="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">{MODULE_DESCRIPTION}</textarea>
+			</div>
+
+			<div>
+				<label class="mb-1 block text-xs font-medium text-slate-600">Ruta MVC *</label>
+				<input type="text" id="f_mvc_route" name="mvc_route" value="{MVC_ROUTE}" required autocomplete="off" placeholder="Ej: MiModuloController/index"
+					class="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm font-mono focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+				<p class="mt-1 text-xs text-slate-400">Formato Controlador/método. El controlador y su vista deben existir ya en el código; esto solo registra el módulo en el sistema de menús.</p>
+			</div>
+
+			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+				<div>
+					<label class="mb-1 block text-xs font-medium text-slate-600">Ícono</label>
+					<select id="f_image_file" name="image_file" onchange="previsualizar_icono();"
+						class="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
+						<option value="">Sin ícono (ícono genérico)</option>
+						<!-- START BLOCK : icono -->
+						<option value="{ARCHIVO}" {ICONO_SEL}>{ARCHIVO}</option>
+						<!-- END BLOCK : icono -->
+					</select>
+					<p class="mt-1 text-xs text-slate-400">Archivos existentes en assets/images/module_images/.</p>
+				</div>
+
+				<div>
+					<label class="mb-1 block text-xs font-medium text-slate-600">Vista previa</label>
+					<div class="flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-blue-200 bg-white">
+						<img id="f_icono_preview" src="" alt="" class="hidden h-6 w-6 object-contain" onerror="this.classList.add('hidden');" onload="this.classList.remove('hidden');">
+						<i id="f_icono_preview_generico" class='bx bx-grid-alt text-lg text-blue-300'></i>
+					</div>
+				</div>
+			</div>
+
+			<div>
+				<label class="mb-1 block text-xs font-medium text-slate-600">Estado</label>
+				<select id="f_active" name="active"
+					class="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
+					<option value="1" {ACTIVO_SEL_1}>Activo</option>
+					<option value="0" {ACTIVO_SEL_0}>Inactivo</option>
+				</select>
+			</div>
+		</div>
+	</div>
+
+	<div class="flex items-center justify-end gap-2 border-t border-blue-200 px-5 py-4">
+		<button type="button" onclick="cerrar_modal_modulo();"
+			class="rounded-lg border border-blue-200 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-blue-100">
+			Cancelar
+		</button>
+		<button type="submit"
+			class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700">
+			Guardar
+		</button>
+	</div>
+</form>

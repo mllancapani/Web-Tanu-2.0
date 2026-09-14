@@ -197,7 +197,12 @@ class AccessController extends Controller
 				$TP -> assign("MODULE_ID",$mod['module_id']);
 				$TP -> assign("MVC_ROUTE",$mod['mvc_route']);
 				$TP -> assign("MODULE_DESCRIPTION",$mod['module_name']);
-				$TP -> assign("IMAGE_FILE",$mod['image_file']);
+
+				$ruta_icono = "assets/images/module_images/".$mod['image_file'];
+				if($mod['image_file'] != '' && file_exists($ruta_icono))
+					$TP -> assign("MODULE_ICON","<img src='".$ruta_icono."' alt='' class='h-5 w-5 shrink-0 rounded object-contain' />");
+				else
+					$TP -> assign("MODULE_ICON","<i class='bx bx-grid-alt shrink-0 text-lg text-blue-300'></i>");
 			endforeach;
 		}
 
