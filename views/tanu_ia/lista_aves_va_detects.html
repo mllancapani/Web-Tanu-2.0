@@ -1,0 +1,76 @@
+<legend>DATOS</legend>
+<div class="scroll">
+	<table class="normal">
+		<thead>
+			<tr>
+				<th>
+					CLASE
+				</th>
+				<th>
+					COORDENADA 1
+				</th>
+				<th>
+					COORDENADA 2
+				</th>
+				<th>
+					COORDENADA 3
+				</th>
+				<th>
+					COORDENADA 4
+				</th>
+				<th>
+					FECHA
+				</th>
+				<th>
+					JPG FILE
+				</th>
+				<th>
+					TXT FILE
+				</th>
+				<th>
+					VER IMG
+				</th>
+			</tr>
+		</thead>
+		<tbody>
+			<!-- START BLOCK : lista -->
+			<tr>
+				<td class="{STYLE}">
+					{ID_CLASE}
+				</td>
+				<td class="{STYLE}">
+					{COORDENADA_1}
+				</td>
+				<td class="{STYLE}">
+					{COORDENADA_2}
+				</td>
+				<td class="{STYLE}">
+					{COORDENADA_3}
+				</td>
+				<td class="{STYLE}">
+					{COORDENADA_4}
+				</td>
+				<td class="{STYLE}">
+					{FECHA}
+				</td>
+				<td class="{STYLE}">
+					{JPG_FILE}
+				</td>
+				<td class="{STYLE}">
+					{TXT_FILE}
+				</td>
+				<td class="{STYLE}">
+					<input type="submit" value="" class="ver_l" onclick="ver_imagen('{ID_TRA}')">
+				</td>
+			</tr>
+			<!-- END BLOCK : lista -->
+			<!-- START BLOCK : sin_datos -->
+			<tr>
+				<td class="lectura1" colspan="9">
+					<b>SIN DATOS</b>
+				</td>
+			</tr>
+			<!-- END BLOCK : sin_datos -->
+		</tbody>
+	</table>
+</div>

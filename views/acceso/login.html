@@ -1,0 +1,65 @@
+<script type="text/javascript">
+	$("#loading_index").hide();
+</script>
+
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+<div id='loading_index'></div>
+<div class='ini_logo_empresa'></div>
+<div class='ini_sede'>{LABEL}</div>
+<div class="login_main">
+  <center>
+    <div class="login_container">
+      <div class="logo_container">
+        <!-- Espacio para el logo -->
+        <div class="ini_logo_smart"></div>
+      </div>
+
+      <div class="legend_container">
+        {LEGEND}
+      </div>
+      <div class="legend_container2">
+        {LEGEND2}
+      </div>
+
+      <form onsubmit="return validar_usuario();">
+        <div class="input_group">
+          <!--label for="usuario">Usuario</label-->
+          <input 
+            type="text" 
+            id="usuario" 
+            class="text_box_login_pass" 
+            onkeypress="if (event.keyCode == 13) { return validar_usuario(); }" 
+            autocomplete="off" 
+            placeholder="Username"
+            required 
+          />
+          <i class='bx bxs-user'></i>
+        </div>
+
+        <div class="input_group">
+          <!--label for="passwd">Clave</label-->
+          <input 
+            type="password" 
+            id="passwd" 
+            class="text_box_login_pass" 
+            onkeypress="if (event.keyCode == 13) { return validar_usuario(); }" 
+            placeholder="Password"
+            autocomplete="off" 
+            required 
+          />
+          <i class='bx bxs-lock-alt' ></i>
+        </div>
+
+        <div class="remember-forgot">
+          <label><input type="checkbox">Recordar</label>
+          <a href="#">Recuperar Cuenta</a>
+        </div>
+
+        <div class="button_container">
+          <button type="submit" class="submit_access">Iniciar Sesión</button>
+        </div>
+      </form>
+    </div>
+  </center>
+</div>

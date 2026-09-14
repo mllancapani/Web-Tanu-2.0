@@ -1,0 +1,408 @@
+<input type="hidden" id="cod_tanu_ini" value="{COD_TANU_INI}">
+<script async defer
+	src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCRkw_S2RgDC9OcWWoy7B6kIrzOad5o2JI&libraries=visualization&callback=initMap">
+	</script>
+
+<style>
+	#map {
+		height: 190px;
+		width: 100%;
+		border-radius: 0.5rem;
+	}
+
+	.pulsating-ring {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		background: none;
+		border-radius: 9999px;
+		border: 2px solid rgb(56 189 248 / .55);
+		animation: tanu-pulse 2.2s ease-out infinite;
+	}
+
+	.pulsating-ring:nth-child(3) {
+		animation-delay: .7s;
+	}
+
+	@keyframes tanu-pulse {
+		0% {
+			transform: scale(.75);
+			opacity: .8;
+		}
+
+		100% {
+			transform: scale(1.35);
+			opacity: 0;
+		}
+	}
+
+	.stat-card {
+		background: linear-gradient(180deg, #eef5fe 0%, #e2edfc 100%);
+		border: 1px solid #bfdbfe;
+		border-radius: .75rem;
+		padding: 1rem;
+		box-shadow: 0 1px 2px rgba(11, 30, 66, 0.08);
+	}
+</style>
+
+<div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+
+	<!-- Columna izquierda -->
+	<div class="flex flex-col gap-4 lg:col-span-1">
+
+		<!-- Transmisión en vivo -->
+		<div class="stat-card cursor-pointer transition hover:shadow-md" onclick="ventana_vivo();">
+			<div class="mb-2 flex items-center justify-between">
+				<h2 class="flex items-center gap-1.5 text-sm font-semibold text-blue-950">
+					<i class='bx bxs-video text-red-500'></i> Transmisión en Vivo
+				</h2>
+				<span class="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[11px] font-semibold text-red-600">
+					<span class="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500"></span> EN VIVO
+				</span>
+			</div>
+			<div class="relative aspect-video w-full overflow-hidden rounded-lg bg-black">
+				<img id="img-vivo" src=".\assets\TanuToWeb\{NOMBRE_TANU_IMG}\ultima.jpg" alt="Imagen en vivo del Tanu"
+					class="h-full w-full object-cover" />
+			</div>
+			<p class="mt-2 text-xs text-slate-400">Clic en la imagen para ampliar.</p>
+		</div>
+
+		<!-- Selección de Tanu -->
+		<div class="stat-card">
+			<h2 class="mb-2 flex items-center gap-1.5 text-sm font-semibold text-blue-950">
+				<i class='bx bxs-binoculars text-blue-600'></i> Lista de Centinelas
+			</h2>
+			<label for="lista_tanus" class="mb-1 block text-xs text-slate-500">Selecciona Tanu:</label>
+			<select id="lista_tanus" onchange="load_dashboard();"
+				class="w-full rounded-lg border border-blue-200 px-2 py-2 text-sm text-blue-950 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
+				<!-- START BLOCK : lista_tanu -->
+				<option value="{TANU_ID}" {SEL_TANU}>{NOMBRE_TANU}</option>
+				<!-- END BLOCK : lista_tanu -->
+			</select>
+			<p class="mt-2 text-xs text-slate-400">Los datos del panel cambian según el Tanu seleccionado.</p>
+		</div>
+
+		<!-- Estado del sistema -->
+		<div class="stat-card">
+			<h2 class="mb-2 flex items-center gap-1.5 text-sm font-semibold text-blue-950">
+				<i class='bx bxs-server text-blue-600'></i> Estado del Sistema
+			</h2>
+			<div class="space-y-2">
+				<div class="flex items-center justify-between rounded-lg bg-amber-50 px-3 py-2">
+					<span class="flex items-center gap-2 text-sm text-slate-600"><i class='bx bx-server text-amber-500'></i>Carga CPU IA</span>
+					<span id="cpu-load" class="text-sm font-semibold text-amber-700">00.00 %</span>
+				</div>
+				<div class="flex items-center justify-between rounded-lg bg-rose-50 px-3 py-2">
+					<span class="flex items-center gap-2 text-sm text-slate-600"><i class='bx bx-chip text-rose-500'></i>Carga GPU IA</span>
+					<span id="gpu-load" class="text-sm font-semibold text-rose-700">99.98 %</span>
+				</div>
+				<div class="flex items-center justify-between rounded-lg bg-indigo-50 px-3 py-2">
+					<span class="flex items-center gap-2 text-sm text-slate-600"><i class='bx bx-memory-card text-indigo-500'></i>Uso RAM</span>
+					<span id="ram-usage" class="text-sm font-semibold text-indigo-700">80.05 %</span>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Columna derecha -->
+	<div class="flex flex-col gap-4 lg:col-span-2">
+
+		<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+
+			<!-- Indicadores de conexión -->
+			<div class="stat-card">
+				<h2 class="mb-2 flex items-center gap-1.5 text-sm font-semibold text-blue-950">
+					<i class='bx bx-wifi-2 text-blue-600'></i> Indicadores de Conexión
+				</h2>
+				<div class="space-y-2">
+					<div class="flex items-center justify-between rounded-lg bg-blue-50 px-3 py-2">
+						<span class="flex items-center gap-2 text-sm text-slate-600"><i class='bx bx-wifi text-blue-500'></i>Señal WiFi</span>
+						<span id="wifi-signal" class="text-sm font-semibold text-blue-700">0%</span>
+					</div>
+					<div class="flex items-center justify-between rounded-lg bg-emerald-50 px-3 py-2">
+						<span class="flex items-center gap-2 text-sm text-slate-600"><i class='bx bx-tachometer text-emerald-500'></i>Velocidad Transf.</span>
+						<span id="transfer-speed" class="text-sm font-semibold text-emerald-700">0 Mb/s</span>
+					</div>
+					<div class="flex items-center justify-between rounded-lg bg-purple-50 px-3 py-2">
+						<span class="flex items-center gap-2 text-sm text-slate-600"><i class='bx bx-stopwatch text-purple-500'></i>Latencia</span>
+						<span id="latency-value" class="text-sm font-semibold text-purple-700">0.0 ms</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- Gráfico -->
+			<div class="stat-card flex flex-col">
+				<div class="mb-2 flex items-center justify-between">
+					<h2 class="flex items-center gap-1.5 text-sm font-semibold text-blue-950">
+						<i class='bx bx-line-chart text-blue-600'></i> Actividad por Especie
+					</h2>
+					<span class="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-medium text-blue-400">datos de ejemplo</span>
+				</div>
+				<div class="relative h-48 w-full">
+					<canvas id="graficoLineasApiladas"></canvas>
+				</div>
+				<script>
+					(function () {
+						var ctx = document.getElementById("graficoLineasApiladas").getContext("2d");
+
+						var gradFlamencos = ctx.createLinearGradient(0, 0, 0, 180);
+						gradFlamencos.addColorStop(0, "rgba(56, 189, 248, 0.35)");
+						gradFlamencos.addColorStop(1, "rgba(56, 189, 248, 0)");
+
+						var gradCaiquenes = ctx.createLinearGradient(0, 0, 0, 180);
+						gradCaiquenes.addColorStop(0, "rgba(244, 63, 94, 0.30)");
+						gradCaiquenes.addColorStop(1, "rgba(244, 63, 94, 0)");
+
+						new Chart(ctx, {
+							type: "line",
+							data: {
+								labels: ["Enero", "Febrero", "Marzo", "Abril", "Mayo"],
+								datasets: [
+									{
+										label: "Flamencos",
+										data: [10, 20, 30, 40, 50],
+										borderColor: "#0ea5e9",
+										backgroundColor: gradFlamencos,
+										pointBackgroundColor: "#0ea5e9",
+										pointRadius: 3,
+										borderWidth: 2,
+										tension: 0.35,
+										fill: true,
+									},
+									{
+										label: "Caiquenes",
+										data: [5, 15, 25, 35, 45],
+										borderColor: "#f43f5e",
+										backgroundColor: gradCaiquenes,
+										pointBackgroundColor: "#f43f5e",
+										pointRadius: 3,
+										borderWidth: 2,
+										tension: 0.35,
+										fill: true,
+									},
+								],
+							},
+							options: {
+								responsive: true,
+								maintainAspectRatio: false,
+								interaction: { mode: "index", intersect: false },
+								plugins: {
+									legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 11 } } },
+									tooltip: { backgroundColor: "#0f172a", padding: 8, cornerRadius: 8 },
+								},
+								scales: {
+									x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+									y: { beginAtZero: true, grid: { color: "#f1f5f9" }, ticks: { font: { size: 10 } } },
+								},
+							},
+						});
+					})();
+				</script>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+
+			<div class="stat-card flex flex-col items-center justify-center gap-2 text-center">
+				<h2 class="text-sm font-semibold text-blue-950">Temperatura</h2>
+				<div class="relative flex h-20 w-20 items-center justify-center">
+					<div class="pulsating-ring"></div>
+					<div class="pulsating-ring"></div>
+					<div id="activity-status-text" class="z-10 text-xl font-bold text-blue-700">0°</div>
+				</div>
+			</div>
+
+			<div class="stat-card flex flex-col items-center justify-center gap-2 text-center">
+				<h2 class="text-sm font-semibold text-blue-950">Nivel Sonido Amb.</h2>
+				<i id="sound-level-icon" class='bx bx-volume-low text-3xl text-indigo-500'></i>
+				<div><span id="sound-level-value" class="text-lg font-semibold text-blue-950">--</span>
+					<span class="text-xs text-slate-400"> dB</span></div>
+			</div>
+
+			<div class="stat-card">
+				<h2 class="mb-1 flex items-center gap-1.5 text-sm font-semibold text-blue-950">
+					<i class='bx bx-map text-emerald-600'></i> Ubicación
+				</h2>
+				<div id="map"></div>
+				<script>
+					function initMap() {
+						var center = { lat: {LAT}, lng: {LNG} };
+						var mapOptions = {
+							zoom: 9,
+							center: center,
+							mapTypeId: "satellite"
+						};
+						var map = new google.maps.Map(document.getElementById("map"), mapOptions);
+
+						if (google.maps.visualization) {
+							var heatmapData = [
+								new google.maps.LatLng({LAT}, {LNG})
+							];
+
+							var heatmap = new google.maps.visualization.HeatmapLayer({
+								data: heatmapData,
+								map: map
+							});
+
+							heatmap.set('radius', 10);
+							heatmap.set('opacity', 0.7);
+						} else {
+							console.error("La biblioteca de visualización de mapas de Google no se ha cargado correctamente.");
+						}
+					}
+				</script>
+			</div>
+
+			<div class="stat-card flex flex-col items-center justify-center gap-2 text-center">
+				<h2 class="text-sm font-semibold text-blue-950">Dirección Viento</h2>
+				<i id="wind-arrow-icon" class='bx bx-current-location text-3xl text-cyan-600'></i>
+				<div>
+					<span id="wind-speed" class="text-lg font-semibold text-blue-950">--</span>
+					<span class="text-xs text-slate-400"> km/h</span>
+				</div>
+				<div id="wind-direction-text" class="text-xs text-slate-400">--</div>
+			</div>
+
+			<div class="stat-card flex flex-col items-center justify-center gap-2 text-center">
+				<h2 class="text-sm font-semibold text-blue-950">Batería</h2>
+				<i id="battery-icon" class='bx bxs-battery-full text-3xl text-lime-600'></i>
+				<span id="battery-level" class="text-lg font-semibold text-blue-950">--%</span>
+				<div class="flex items-center gap-1 text-xs text-slate-400">
+					<span class="h-1.5 w-1.5 rounded-full bg-lime-500"></span>
+					<span id="battery-status-text">--</span>
+				</div>
+			</div>
+
+			<div class="stat-card flex flex-col items-center justify-center gap-2 text-center">
+				<h2 class="text-sm font-semibold text-blue-950">Hora Actual</h2>
+				<i class='bx bx-time-five text-3xl text-blue-600'></i>
+				<span id="system-uptime" class="text-lg font-semibold text-blue-950">--:--:--</span>
+				<span id="system-uptime2" class="hidden">--:--:--</span>
+			</div>
+
+		</div>
+	</div>
+</div>
+
+<script>
+
+	let temp;
+
+	function getRandomPercentage(min = 40, max = 100) {
+		return Math.floor(Math.random() * (max - min + 1)) + min;
+	}
+
+	function updateWifiSignal() {
+		const signalElement = document.getElementById('wifi-signal');
+		if (signalElement) {
+			signalElement.textContent = getRandomPercentage() + '%';
+		}
+	}
+
+	function getRandomTransf(min = 100, max = 500) {
+		return Math.floor(Math.random() * (max - min + 1)) + min;
+	}
+
+	function updateWifiSignalTransfer() {
+		const signalElement = document.getElementById('transfer-speed');
+		if (signalElement) {
+			signalElement.textContent = getRandomTransf() + ' Mb/s';
+		}
+	}
+
+	function updateBatteryLevel() {
+		const signalElement = document.getElementById('battery-level');
+		if (signalElement) {
+			signalElement.textContent = getRandomPercentage() + ' %';
+		}
+	}
+
+	function getCurrentTimeHHMMSS() {
+		const now = new Date();
+		const hours = String(now.getHours()).padStart(2, '0');
+		const minutes = String(now.getMinutes()).padStart(2, '0');
+		const seconds = String(now.getSeconds()).padStart(2, '0');
+		return hours + ':' + minutes + ':' + seconds;
+	}
+
+	function updateHour() {
+		const signalElement = document.getElementById('system-uptime');
+		const signalElement2 = document.getElementById('system-uptime2');
+		if (signalElement) {
+			const randomSignal = getCurrentTimeHHMMSS();
+			signalElement.textContent = randomSignal;
+			signalElement2.textContent = randomSignal;
+		}
+	}
+
+	function fetchCpuUsage() {
+		if (flag_dash == '0')
+			clearInterval(cpuIntervalId);
+
+		const signalElement = document.getElementById('cpu-load');
+		if (signalElement) {
+			signalElement.textContent = getRandomPercentage() + '%';
+		}
+
+		var cod_tanu_ini = $("#cod_tanu_ini").val();
+
+		$.ajax({
+			type: "POST",
+			data: { cod_tanu_ini: cod_tanu_ini },
+			url: "AccessController/temperatura_humedad_viento",
+			complete: function (objeto, exito) {
+			},
+			success: function (data) {
+				var part = data.split("|");
+
+				var temp = part[0].split("=");
+				var hume = part[1].split("=");
+				var vien = part[2].split("=");
+
+				$('#cpu-load').text(hume[1] + '% ');
+				$('#activity-status-text').text(temp[1] + '° ');
+				$('#wind-speed').text((vien[1] * 3.6).toFixed(2));
+				$('#wind-direction-text').text(vien[1] + ' m/s');
+			},
+			error: function (objeto, quepaso, otroobj) {
+				;
+			}
+		});
+	}
+
+	// Actualiza cada X segundos
+	setInterval(updateWifiSignal, 4000);
+	setInterval(updateBatteryLevel, 1000);
+	setInterval(updateWifiSignalTransfer, 4000);
+	setInterval(updateHour, 1000);
+	cpuIntervalId = setInterval(fetchCpuUsage, 5000);
+
+	document.addEventListener('DOMContentLoaded', updateWifiSignal);
+	updateWifiSignal();
+	updateHour();
+
+	document.addEventListener('visibilitychange', () => {
+		if (document.hidden) {
+			restartHeartbeat(10000);
+		} else {
+			restartHeartbeat(30000);
+		}
+	});
+
+	function restartHeartbeat(interval) {
+		stopHeartbeatSafe();
+		heartbeatInterval = setInterval(() => {
+			if (socket && socket.readyState === WebSocket.OPEN) {
+				socket.send(JSON.stringify({ action: 'ping' }));
+			}
+		}, interval);
+	}
+
+	function stopHeartbeatSafe() {
+		if (typeof heartbeatInterval !== 'undefined' && heartbeatInterval) {
+			clearInterval(heartbeatInterval);
+		}
+	}
+
+</script>

@@ -1,0 +1,22 @@
+<input type='submit' class='aplicar' onclick="inyectar_filtro('{VARIABLE}','{DIALOG}'); {DESTINO}();" value=""></input>
+<input type='submit' class='deshacer' onclick="deshacer_filtro('{VARIABLE}','{DIALOG}'); {DESTINO}();" value=""></input>
+<table class='normal' id='normal'>
+	<tr>
+		<th class='sin_filtro'>
+			<input type='checkbox' id='todos' onclick="seleccionar_todos_o_ninguno();" checked></input>
+		</th>
+		<th class='sin_filtro'>{TITULO}</th>
+	</tr>
+	<!-- START BLOCK : lineas -->
+	<tr>
+		<td class='{STYLE}'>
+			<input type='checkbox' id='f_codigo' value='{CODIGO}' {CHECKED}></input>
+		</td>
+		<td class='{STYLE}' style='text-align: left; padding-left: 3px;'>{NOMBRE}</td>
+	</tr>
+	<!-- END BLOCK :  lineas -->
+</table>
+<!-- START BLOCK : horas_d-->
+<!-- END BLOCK : horas_d-->
+<!-- START BLOCK : horas_h-->
+<!-- END BLOCK : horas_h-->

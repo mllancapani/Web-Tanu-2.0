@@ -1,0 +1,15 @@
+<table class='normal' id='normal'>
+	<tr>
+		<th class='centro'><input type='checkbox' id='todos' onclick="selecionar_todos_o_ninguno();" checked></input></th>
+		<th class='centro'>M&Oacute;DULO</th>
+	</tr>
+		<!-- START BLOCK : ccos -->
+		<tr>
+			<td class='{STYLE}'><input type='checkbox' id='f_cod_cco' value='{COD_CCO}' {CHECKED}></input></td>
+			<td class='{STYLE_I}'>{COD_CCO} {NOM_CCO}</td>
+		</tr>
+		<!-- END BLOCK :  ccos -->
+</table>
+<br>
+<input type='submit' class='enviar' value='APLICAR' onclick="js_inyectar_filtro_cco();"></input> 
+<input type='submit' class='cancelar' value='CANCELAR' onclick="js_cerrar_popup();"></input>

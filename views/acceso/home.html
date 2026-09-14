@@ -1,0 +1,397 @@
+<link href="css/jquery-ui.css" rel="stylesheet" type="text/css" media="screen" />
+<link href="css/jquery.alerts.css" rel="stylesheet" type="text/css" media="screen" />
+<link href="css/alertify.core.css" rel="stylesheet" type="text/css" media="screen" />
+<link href="css/alertify.default.css" rel="stylesheet" type="text/css" media="screen" />
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+<script type="text/javascript" src="JavaScript/jquery-ui.js"></script>
+<script type="text/javascript" src="JavaScript/ui.datepicker-es.js"></script>
+<script type="text/javascript" src="JavaScript/shared.js?{RAND}"></script>
+<script type="text/javascript" src="JavaScript/menu_modules.js?{RAND}"></script>
+<script type="text/javascript" src="JavaScript/dialogs.js?{RAND}"></script>
+<script type='text/javascript' src='JavaScript/tooltip.js?{RAND}'></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+<style>
+	/* Panel lateral de submenú de módulo (poblado más adelante por menu_modules.js) */
+	#sidebar {
+		transform: translateX(-100%);
+		transition: transform .22s ease;
+	}
+
+	#sidebar.show {
+		transform: translateX(0);
+	}
+
+	#box_servicios {
+		background: linear-gradient(180deg, #0b1e42 0%, #0e2a5e 55%, #0b1e42 100%);
+	}
+
+	#box_servicios::-webkit-scrollbar {
+		width: 5px;
+	}
+
+	#box_servicios::-webkit-scrollbar-thumb {
+		background: #2c4a86;
+		border-radius: 9999px;
+	}
+
+	/* FIX: css/init.css:373 trae una regla legacy ".module-button" del viejo
+	   sidebar de iconos 50x50 (width/height fijos, fondo radial-gradient de
+	   44x44 centrado, float:left) que se cuela sobre el botón nuevo porque
+	   reutilizamos ese mismo nombre de clase. Al ser un selector de clase
+	   simple igual que el nuestro, ganaba por orden de carga en varias
+	   propiedades (el "cuadro negro" superpuesto al texto era ese fondo
+	   radial viejo; el float rompía el layout en columna). Lo neutralizamos
+	   con un selector más específico (#box_servicios .module-button), sin
+	   necesidad de !important. */
+	#box_servicios .module-button {
+		float: none;
+		width: 100%;
+		height: auto;
+		background: none;
+	}
+
+	/* Estado activo/hover del ítem de módulo — CSS plano (no variantes
+	   avanzadas de Tailwind) para que sea robusto sin depender de que el
+	   CDN de Tailwind genere selectores complejos en tiempo de ejecución. */
+	.module-button:hover .module-button-icon {
+		border-color: rgba(96, 165, 250, .35);
+		background: rgba(96, 165, 250, .08);
+	}
+
+	.module-button:hover .module-button-chevron {
+		opacity: .55;
+	}
+
+	.module-button.active {
+		background-color: rgba(59, 130, 246, .14);
+		color: #fff;
+	}
+
+	.module-button.active .module-button-bar {
+		height: 1.5rem;
+	}
+
+	.module-button.active .module-button-icon {
+		border-color: rgba(96, 165, 250, .55);
+		background: linear-gradient(135deg, rgba(59, 130, 246, .38), rgba(59, 130, 246, .06));
+		box-shadow: 0 0 0 1px rgba(96, 165, 250, .15), inset 0 1px 0 rgba(255, 255, 255, .08);
+	}
+
+	.module-button.active .module-button-chevron {
+		opacity: 1;
+		color: #bfdbfe;
+	}
+
+	#base_home {
+		background: linear-gradient(160deg, #dbe9fb 0%, #e6edfb 55%, #dce8fa 100%);
+	}
+
+	/* FIX: css/init.css y css/style.css (hojas legacy, cargadas globalmente desde
+	   views/acceso/index.html) traen reglas por ID que pisan las clases Tailwind
+	   nuevas porque un selector de ID siempre gana en especificidad, sin importar
+	   el orden de carga. Reutilizamos estos mismos IDs por compatibilidad con el
+	   JS existente, así que neutralizamos aquí solo lo que rompe el layout nuevo:
+	   - #titulo_ayuda { float: left; } (init.css:398, style.css:2945) dejaba la
+	     tarjeta de breadcrumb angosta y flotando, con el resto del módulo
+	     acomodándose al lado en vez de abajo a ancho completo (el "espacio en
+	     blanco" reportado).
+	   - #sidebar { background-color:#151719; padding:1.5rem; max-width:250px;
+	     width:80%; } (init.css:900, style.css:3260) dejaba el panel de submenú
+	     con fondo casi negro y texto blanco en monospace ilegible sobre el
+	     nuevo diseño azul claro. */
+	#titulo_ayuda {
+		float: none !important;
+	}
+
+	#sidebar {
+		background-color: #eff6ff !important;
+		padding: 0 !important;
+		width: 18rem !important;
+		max-width: 85vw !important;
+	}
+
+	#sidebar ul {
+		margin: 0 !important;
+		padding: .75rem !important;
+	}
+
+	#sidebar ul li {
+		font-style: normal !important;
+		font-weight: 500 !important;
+		font-size: .875rem !important;
+		color: #475569 !important;
+		text-align: left !important;
+		list-style: none !important;
+		padding: .625rem .75rem !important;
+		border-bottom: none !important;
+		border-radius: .5rem !important;
+		cursor: pointer !important;
+		display: flex !important;
+		align-items: center !important;
+		gap: .5rem !important;
+		transition: background-color .15s ease, color .15s ease;
+	}
+
+	#sidebar ul li:hover {
+		background-color: #dbeafe !important;
+		color: #1d4ed8 !important;
+	}
+
+	/* init.css:52 pone TODOS los <h1> en fuente monospace sin querer (selector
+	   de etiqueta suelto, aplica a los títulos de módulo aunque no compitan
+	   con ninguna clase de Tailwind) */
+	#contenido h1 {
+		font-family: inherit !important;
+	}
+
+	/* init.css / style.css ponen el overlay de "cargando" en gris oscuro
+	   (#292828) y position:absolute con una imagen de fondo legacy que ya no
+	   usamos, pisando el diseño azul translúcido nuevo */
+	#wait-indicator {
+		position: fixed !important;
+		background-color: rgba(11, 30, 66, 0.35) !important;
+		background-image: none !important;
+		opacity: 1 !important;
+	}
+
+	/* Paneles/tarjetas dentro del contenido: azul claro, nunca blanco puro */
+	#contenido {
+		color: #0b1e42;
+	}
+
+	/* Diálogos jQuery UI (ver_imagen, ventana_vivo) alineados a la paleta azul */
+	.ui-dialog {
+		background: #eff6ff !important;
+		border: 1px solid #bfdbfe !important;
+		border-radius: .75rem !important;
+		box-shadow: 0 10px 30px rgba(11,30,66,0.25) !important;
+	}
+
+	.ui-dialog .ui-dialog-titlebar {
+		background: linear-gradient(90deg, #0e2a5e 0%, #123a72 100%) !important;
+		border: none !important;
+		color: #fff !important;
+		border-radius: .75rem .75rem 0 0 !important;
+	}
+
+	.ui-dialog .ui-dialog-titlebar-close {
+		background: transparent !important;
+		border: none !important;
+	}
+
+	.ui-dialog .ui-dialog-content {
+		background: transparent !important;
+	}
+
+	.ui-widget-overlay {
+		background: #0b1e42 !important;
+		opacity: .5 !important;
+	}
+</style>
+
+<div id="DialogBox"></div>
+<div id="DialogBox2"></div>
+<div id="DialogBox3"></div>
+
+<div id="wait-indicator" class="fixed inset-0 z-[999] hidden items-center justify-center bg-blue-950/30 backdrop-blur-[1px]">
+	<div class="h-12 w-12 animate-spin rounded-full border-4 border-white/40 border-t-blue-400"></div>
+</div>
+
+<aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 max-w-[85vw] overflow-y-auto border-r border-blue-200 bg-blue-50 shadow-2xl"></aside>
+<aside id="accordian" style='float: right;'></aside>
+
+<input type="hidden" id="flag_dash" value="{FLAG_DASH}">
+<input type="hidden" id="id_tanu_lista" value="{TANU_ID}">
+<input type="hidden" id="hidden_lista_tanus" value="">
+
+<div id="base_home" class="flex h-screen w-full overflow-hidden text-blue-950">
+
+	<!-- Sidebar de módulos -->
+	<nav id="box_servicios"
+		class="hidden md:flex fixed md:static inset-y-0 left-0 z-40 w-72 shrink-0 flex-col overflow-y-auto text-blue-100 shadow-2xl md:shadow-none">
+		<input type="hidden" id="flag_menu_icon" value="0">
+
+		<div class="flex items-center gap-3 border-b border-white/10 px-5 py-5">
+			<div class="leading-tight">
+				<span class="block text-lg font-semibold tracking-wide text-white">T.A.N.U.</span>
+				<span class="block text-[11px] font-medium tracking-wide text-blue-300/60">Panel de administración</span>
+			</div>
+		</div>
+
+		<div class="flex-1 space-y-1 overflow-y-auto px-3 py-5">
+			<div class="mb-2 px-2.5 text-[10px] font-semibold uppercase tracking-widest text-blue-400/50">Módulos</div>
+			<!-- START BLOCK : modules -->
+			<button type="submit"
+				class="module-button relative flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-left text-sm font-medium text-blue-100/70 transition-all duration-150 hover:bg-white/[0.06] hover:text-white"
+				onclick="select_module_button(this); load_module('{MVC_ROUTE}','contenido','{MODULE_ID}');">
+				<span class="module-button-bar absolute left-0 top-1/2 h-0 w-[3px] -translate-y-1/2 rounded-r-full bg-blue-400 transition-all duration-200"></span>
+				<span class="module-button-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] shadow-inner transition-all duration-150">
+					<img src="assets/images/module_images/{IMAGE_FILE}" alt=""
+						class="h-5 w-5 shrink-0 rounded object-contain"
+						onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+					<i class='bx bx-grid-alt hidden shrink-0 items-center justify-center text-lg text-blue-300'></i>
+				</span>
+				<span class="min-w-0 flex-1 truncate">{MODULE_DESCRIPTION}</span>
+				<i class='module-button-chevron bx bx-chevron-right shrink-0 text-base text-blue-300 opacity-0 transition-all duration-150'></i>
+			</button>
+			<!-- END BLOCK : modules -->
+		</div>
+
+		<div class="border-t border-white/10 px-3 py-3">
+			<button type="button" onclick="show_menu_modules();"
+				class="flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-blue-200/70 transition hover:bg-white/[0.06] hover:text-white md:hidden">
+				<i class='bx bx-x text-lg'></i>
+				<span>Cerrar menú</span>
+			</button>
+		</div>
+	</nav>
+
+	<!-- Fondo oscuro al abrir el menú en móvil -->
+	<div id="overlay_menu" onclick="show_menu_modules();"
+		class="fixed inset-0 z-30 hidden bg-blue-950/40 md:!hidden"></div>
+
+	<!-- Columna principal -->
+	<div class="flex min-w-0 flex-1 flex-col">
+
+		<!-- Barra superior -->
+		<header class="flex items-center justify-between gap-3 px-4 py-3 shadow-sm" style="background: linear-gradient(90deg, #0e2a5e 0%, #123a72 100%); border-bottom: 1px solid rgba(255,255,255,0.08);">
+			<div class="flex items-center gap-3">
+				<button type="button" onclick="show_menu_modules();" title="Mostrar/ocultar módulos"
+					class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-blue-100 hover:bg-white/10">
+					<i class='bx bx-menu text-xl'></i>
+				</button>
+				<button type="button" onclick="load_home(0);" class="flex items-center gap-2">
+					<span class="text-base font-semibold text-white">Panel de Control</span>
+				</button>
+			</div>
+			<div class="flex items-center gap-2 sm:gap-4">
+				<span class="hidden items-center gap-1.5 text-sm text-blue-200/80 sm:flex">
+					<i class='bx bx-calendar'></i>{ACTUAL}
+				</span>
+				<button type="button" onclick="out();"
+					class="inline-flex items-center gap-1.5 rounded-lg border border-blue-100/20 px-3 py-1.5 text-sm font-medium text-blue-100 transition hover:border-red-300/60 hover:bg-red-500/20 hover:text-red-200">
+					<i class='bx bx-log-out'></i>
+					<span class="hidden sm:inline">Salir</span>
+				</button>
+			</div>
+		</header>
+
+		<!-- Contenido -->
+		<main id="contenido" class="flex-1 overflow-y-auto p-3 sm:p-4">
+			<div id="contenido_inicio">
+				<div id="dashboard_inicial">
+					<script>
+						load_dashboard();
+					</script>
+				</div>
+			</div>
+		</main>
+	</div>
+</div>
+
+<script>
+	// Botón de la topbar: muestra/oculta el sidebar de módulos en cualquier tamaño de pantalla.
+	// Se basa en la visibilidad real del elemento (no en flag_menu_icon), para que funcione
+	// tanto en desktop (sidebar visible por defecto) como en móvil (oculto por defecto).
+	window.show_menu_modules = function () {
+		var $sb = $('#box_servicios');
+		var abierto = $sb.is(':visible');
+
+		if (abierto) {
+			$sb.hide();
+			$("#flag_menu_icon").val("0");
+		} else {
+			$sb.css('display', 'flex');
+			$("#flag_menu_icon").val("1");
+		}
+
+		$('#overlay_menu').toggleClass('hidden', abierto);
+	};
+
+	// Marca el botón de módulo clickeado como activo y desmarca los demás.
+	// Definida fuera del bloque "modules" (que TemplatePower parsea) para evitar
+	// que el parser interprete literales "{...}" dentro del JS inline como
+	// variables de plantilla no asignadas (ver nota en areas/web-tanu-refactor.md).
+	window.select_module_button = function (btn) {
+		var botones = document.querySelectorAll('#box_servicios .module-button');
+		for (var i = 0; i < botones.length; i++) {
+			botones[i].classList.remove('active');
+		}
+		btn.classList.add('active');
+	};
+</script>
+
+<script>
+	const WEBSOCKET_URL = 'wss://webtanu.ddns.net/ws';
+
+	let socket = null;
+
+	function connectWebSocket() {
+
+		if (socket && socket.readyState === WebSocket.OPEN) {
+			socket.send(JSON.stringify({ action: 'get_tanu_streams' }));
+			return;
+		}
+
+		// Avoid stacking connections in CONNECTING state
+		if (socket && socket.readyState === WebSocket.CONNECTING) {
+			return;
+		}
+
+		socket = new WebSocket(WEBSOCKET_URL);
+
+		socket.onopen = () => {
+			console.log('Connected to server!');
+			socket.send(JSON.stringify({ action: 'get_tanu_streams' }));
+		};
+
+		socket.onmessage = (event) => {
+			const data = JSON.parse(event.data);
+			//console.log('Received:', data);
+
+			if (data.streams) {
+				const hiddens = document.getElementById('hidden_lista_tanus');
+				hiddens.value = '';
+				data.streams.forEach(stream => {
+					hiddens.value += stream + ',';
+				});
+				hiddens.value = hiddens.value.slice(0, -1);
+				load_dashboard();
+
+			}
+
+			if (data.type === 'frame') {
+				document.getElementById('img-vivo').src =
+					'data:image/jpeg;base64,' + data.image2;
+			}
+		};
+
+		socket.onerror = (error) => {
+			console.error('WebSocket error:', error);
+		};
+
+		socket.onclose = (event) => {
+			console.log(`Connection closed: ${event.code} - ${event.reason}`);
+			setTimeout(connectWebSocket, 3000);
+		};
+	}
+
+	function safeSend(data) {
+		if (socket && socket.readyState === WebSocket.OPEN) {
+			socket.send(JSON.stringify(data));
+		} else {
+			console.warn('Socket no está abierto, ignorando send.');
+		}
+	}
+
+	function get_stream() {
+		console.log("Intentando obtener stream de " + document.getElementById('lista_tanus').value)
+		const name = document.getElementById('lista_tanus').value;
+		safeSend({ action: 'detect', parameters: { source: 'tanu', name: name } });
+	}
+
+	connectWebSocket();
+</script>

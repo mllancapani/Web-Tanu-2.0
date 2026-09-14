@@ -1,0 +1,24 @@
+<script type="text/javascript">	
+window.addEventListener('click', (e) => {
+    if (e.target.id !== 'sidebar' && e.target.className !== 'opciones') {
+        $("#accordian").removeClass('show');
+    }
+});
+</script>
+	<ul>
+		<li>
+			<h3><span class="icon-dashboard"></span>{TITULO}</h3>
+			<ul>
+				<!-- START BLOCK : lst_vistas -->
+				<li style="background-image: url('content/img/vistas/{IMAGEN}');" onclick="{ONCLICK}">{NOM_VISTA}</li>
+				<!-- END BLOCK : lst_vistas -->
+			</ul>
+			
+		</li>
+		
+	</ul>
+
+<!-- prefix free to deal with vendor prefixes -->
+<script src="http://thecodeplayer.com/uploads/js/prefixfree-1.0.7.js" type="text/javascript" type="text/javascript"></script>
+<!--<legend><b>{TITULO}</b></legend>-->
+

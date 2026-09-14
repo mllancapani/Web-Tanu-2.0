@@ -1,0 +1,106 @@
+<form id="form_usuario" onsubmit="return guardar_usuario(event);" class="flex flex-col">
+	<div class="flex items-center justify-between border-b border-blue-200 px-5 py-4">
+		<h3 class="text-base font-semibold text-blue-950">{TITULO_FORM}</h3>
+		<button type="button" onclick="cerrar_modal_usuario();" class="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+			<i class='bx bx-x text-xl'></i>
+		</button>
+	</div>
+
+	<div class="max-h-[65vh] overflow-y-auto px-5 py-4">
+		<input type="hidden" id="f_user_id" name="user_id" value="{USER_ID}">
+		<input type="hidden" id="f_modo" value="{MODO}">
+
+		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+			<div class="sm:col-span-2">
+				<label class="mb-1 block text-xs font-medium text-slate-600">Usuario *</label>
+				<input type="text" id="f_username" name="username" value="{USERNAME}" required autocomplete="off"
+					onblur="verificar_username_disponible();"
+					class="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+				<p id="f_username_msg" class="mt-1 text-xs"></p>
+			</div>
+
+			<div>
+				<label class="mb-1 block text-xs font-medium text-slate-600">Contraseña</label>
+				<input type="password" id="f_password" name="password" {PASSWORD_REQUERIDA} autocomplete="new-password"
+					class="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+				<p class="mt-1 text-xs text-slate-400">{PASSWORD_AYUDA}</p>
+			</div>
+
+			<div>
+				<label class="mb-1 block text-xs font-medium text-slate-600">Estado</label>
+				<select id="f_active_account" name="active_account"
+					class="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
+					<option value="1" {ACTIVO_SEL_1}>Activo</option>
+					<option value="0" {ACTIVO_SEL_0}>Inactivo</option>
+					<option value="-1" {ACTIVO_SEL_M1}>Eliminado</option>
+				</select>
+			</div>
+
+			<div>
+				<label class="mb-1 block text-xs font-medium text-slate-600">RUT</label>
+				<input type="text" id="f_rut" name="rut" value="{RUT}"
+					class="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+			</div>
+
+			<div>
+				<label class="mb-1 block text-xs font-medium text-slate-600">Fecha de nacimiento</label>
+				<input type="text" id="f_fecha_nacimiento" name="fecha_nacimiento" value="{FECHA_NACIMIENTO}" placeholder="dd/mm/aaaa"
+					class="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+			</div>
+
+			<div>
+				<label class="mb-1 block text-xs font-medium text-slate-600">Nombres *</label>
+				<input type="text" id="f_nombres" name="nombres" value="{NOMBRES}" required
+					class="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+			</div>
+
+			<div>
+				<label class="mb-1 block text-xs font-medium text-slate-600">Apellido paterno</label>
+				<input type="text" id="f_apellido_paterno" name="apellido_paterno" value="{APELLIDO_PATERNO}"
+					class="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+			</div>
+
+			<div>
+				<label class="mb-1 block text-xs font-medium text-slate-600">Apellido materno</label>
+				<input type="text" id="f_apellido_materno" name="apellido_materno" value="{APELLIDO_MATERNO}"
+					class="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+			</div>
+
+			<div class="sm:col-span-2">
+				<label class="mb-1 block text-xs font-medium text-slate-600">Correo</label>
+				<input type="email" id="f_mail" name="mail" value="{MAIL}"
+					class="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+			</div>
+
+			<div class="sm:col-span-2">
+				<label class="inline-flex items-center gap-2 text-sm text-blue-950">
+					<input type="checkbox" id="f_master" name="master" {MASTER_CHECKED} class="rounded border-blue-200 text-blue-600 focus:ring-blue-500" />
+					Usuario master (acceso a todos los módulos)
+				</label>
+			</div>
+
+			<div class="sm:col-span-2">
+				<label class="mb-2 block text-xs font-medium text-slate-600">Módulos asignados</label>
+				<div class="grid grid-cols-1 gap-2 rounded-lg border border-blue-200 p-3 sm:grid-cols-2">
+					<!-- START BLOCK : modulo -->
+					<label class="inline-flex items-center gap-2 text-sm text-blue-950">
+						<input type="checkbox" name="modulos[]" value="{MODULE_ID}" {MODULE_CHECKED} class="rounded border-blue-200 text-blue-600 focus:ring-blue-500" />
+						{MODULE_NAME}
+					</label>
+					<!-- END BLOCK : modulo -->
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="flex items-center justify-end gap-2 border-t border-blue-200 px-5 py-4">
+		<button type="button" onclick="cerrar_modal_usuario();"
+			class="rounded-lg border border-blue-200 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-blue-100">
+			Cancelar
+		</button>
+		<button type="submit"
+			class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700">
+			Guardar
+		</button>
+	</div>
+</form>

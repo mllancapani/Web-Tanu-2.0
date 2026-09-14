@@ -1,0 +1,31 @@
+<div class="overflow-x-auto rounded-xl border border-blue-200 bg-blue-50">
+	<table class="min-w-full divide-y divide-blue-100 text-sm">
+		<thead class="bg-blue-100/70">
+			<tr>
+				<th class="px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Lin.</th>
+				<th class="px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">ID clase</th>
+				<th class="px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Nombre clase</th>
+				<th class="px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">ID data YAML</th>
+				<th class="px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Vigente</th>
+				<th class="px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Imagen</th>
+			</tr>
+		</thead>
+		<tbody class="divide-y divide-blue-100 bg-blue-50">
+			<!-- START BLOCK : list -->
+			<tr class="hover:bg-blue-100/70">
+				<td class="px-3 py-2.5 text-slate-400">{LIN}</td>
+				<td class="px-3 py-2.5 text-slate-500">{ID_CLASE}</td>
+				<td class="px-3 py-2.5 font-medium text-blue-950">{NOM_CLASE}</td>
+				<td class="px-3 py-2.5 text-slate-500">{ID_DATA_YAML}</td>
+				<td class="px-3 py-2.5">
+					<span class="inline-flex rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">{VIGENTE}</span>
+				</td>
+				<td class="px-3 py-2.5">
+					<img src="{RUTA}" onclick="ver_imagen('{RUTA}');"
+						class="h-16 w-24 cursor-zoom-in rounded-lg border border-blue-200 object-cover transition hover:opacity-80" />
+				</td>
+			</tr>
+			<!-- END BLOCK : list -->
+		</tbody>
+	</table>
+</div>

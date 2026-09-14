@@ -1,0 +1,26 @@
+<div class="p-4">
+	<div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+		<div>
+			<h2 class="text-sm font-semibold text-blue-950">Clases de detección</h2>
+			<p class="text-xs text-slate-400">Especies/clases que el modelo de IA reconoce.</p>
+		</div>
+		<div class="flex items-center gap-2">
+			<button type="button" onclick="load_list_clases();"
+				class="inline-flex items-center justify-center gap-1 rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-blue-100/70">
+				<i class='bx bx-refresh'></i>
+				Actualizar
+			</button>
+			<button type="button" disabled title="Próximamente"
+				class="inline-flex cursor-not-allowed items-center justify-center gap-1 rounded-lg bg-slate-200 px-4 py-2 text-sm font-semibold text-slate-400">
+				<i class='bx bx-plus'></i>
+				Nueva clase
+			</button>
+		</div>
+	</div>
+
+	<div id='listado_clases'>
+		<script>
+			load_list_clases();
+		</script>
+	</div>
+</div>

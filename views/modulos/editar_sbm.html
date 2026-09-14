@@ -1,0 +1,65 @@
+<script type="text/javascript">
+	$("#id_modulo").val('{ID_MODULO}');
+	$("#item").val('{ITEM}');
+</script>
+<input type='submit' class='guardar' onclick="guardar_sbm('{ID_SUBMODULO}');" value=""></input>
+<legend>{LEGEND}</legend>
+<table class='formulario'>
+	<tr>
+		<th>HABILITADO</th>
+	</tr>
+	<tr>
+		<td>
+			<div class="onoffswitch">
+				<input type="checkbox" class="onoffswitch-checkbox" id='vigente' {ACTIVO} >
+				<label class="onoffswitch-label" for="vigente">
+					<span class="onoffswitch-inner"></span>
+					<span class="onoffswitch-switch"></span>
+				</label>
+			</div>
+		</td>
+	</tr>
+	<tr>
+		<th>M&Oacute;DULO</th>
+	</tr>
+	<tr>
+		<td>
+			<select id='id_modulo' onchange="cargar_items();">
+				<!-- START BLOCK : modulos -->
+      			<option value='{ID_MODULO}'>{NOM_MODULO}</option>
+				<!-- END BLOCK : modulos -->
+			</select>
+		</td>
+	</tr>
+	<tr>
+		<th>T&Iacute;TULO</th>
+	</tr> 
+		<td><input type='text' class='ingresar' id='nom_submodulo' maxlength='250' value='{NOM_SUBMODULO}'></input></td>
+	</tr>
+	<tr>
+		<th>VISTA INICIAL</th>
+	</tr>
+	<tr>
+		<td>
+			<select id='id_vista'>
+				<!-- START BLOCK : vistas -->
+      			<option value='{ID_VISTA}'>{NOM_VISTA}</option>
+				<!-- END BLOCK : vistas -->
+			</select>
+		</td>
+	</tr>
+	<tr>
+		<th>PRIORIDAD </th>
+	</tr>
+	<tr>
+		<td>
+		<div id='c_item'>
+			<select id='item'>
+				<!-- START BLOCK : items -->
+    			<option value='{ITEM}'>{ITEM}</option>
+				<!-- END BLOCK : items -->
+			</select>
+		</div>
+		</td>
+	</tr>
+</table>

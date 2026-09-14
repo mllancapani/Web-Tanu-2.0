@@ -1,0 +1,16 @@
+<script type="text/javascript">	
+window.addEventListener('click', (e) => {
+    if (e.target.id !== 'sidebar' && e.target.className !== 'opciones') {
+        $("#sidebar").removeClass('show');
+    }
+});
+</script>
+<center>
+		<div class="logo_menu"></div>
+		<br>
+		<ul>
+			<!-- START BLOCK : submodulos -->
+			<li onclick='cargar_submodulo("{VISTA}","{ID_SUBMODULO}","{NOM_SUBMODULO}"); cerrar_popup_submodulo();'>{NOM_SUBMODULO}</li>
+			<!-- END BLOCK : submodulos -->
+		</ul>
+	</center>

@@ -1,0 +1,55 @@
+<script type="text/javascript">
+	$(document).ready(
+			function(){
+				$('#f_desde').datepicker({
+					maxDate: "+0d"
+				});
+				$('#f_hasta').datepicker({
+					maxDate: "+0d"
+				});
+			});
+</script>
+<input type='submit' class='aplicar' onclick="inyectar_fecha_hora('{VARIABLE}'); cerrar_popup('{DIALOG}'); {DESTINO}();" value=""></input>
+<table class='formulario'>
+	<tr>
+		<th>DESDE</th><th>HORA</th><th></th><th>MIN.</th>
+	</tr>
+	<tr>
+		<td>
+			<input type='text' id='f_desde' class='ingresar_fecha' value='{FDESDE}' readonly onchange="inyectar_fecha('{VARIABLE}');">
+		</td>
+		<td>
+			<select id='h_desde'>
+				<!-- START BLOCK : horas_d -->
+				<option value='{HORA_D}' {OPC_HDESDE}>{HORA_D}</option>
+				<!-- END BLOCK : horas_d -->
+			</select>
+		</td>
+		<td class='centro'>
+			 : 
+		</td>
+		<td>
+			<input type='text' id='m_desde' class='min_seg' maxlength="2" value='{MDESDE}'>
+		</td>
+	</tr>
+	<tr>
+		<th>HASTA</th><th>HORA</th><th></th><th>MIN.</th>
+	</tr>
+	<tr>
+		<td>
+			<input type='text' id='f_hasta' class='ingresar_fecha' value='{FHASTA}' readonly onchange="inyectar_fecha('{VARIABLE}');">
+		</td>
+		<td>
+			<select id='h_hasta'>
+				<!-- START BLOCK : horas_h -->
+				<option value='{HORA_H}' {OPC_HHASTA}>{HORA_H}</option>
+				<!-- END BLOCK : horas_h -->
+			</select>
+		<td class='centro'>
+			 : 
+		</td>
+		<td>
+			<input type='text' id='m_hasta' class='min_seg' maxlength="2" value='{MHASTA}'>
+		</td>
+	</tr>
+</table>

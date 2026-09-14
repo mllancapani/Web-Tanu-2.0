@@ -1,0 +1,33 @@
+	<div id='filtros' class='filtros'>
+		<table>
+			<tr>
+				<td>
+					<div class="tooltip">
+						<span class='tooltiptext_up'>ACTUALIZAR CON FILTROS ACTUALES</span>
+						<input type='submit' class='recargar' value='' onclick='lista_aves_va_detects();'></input>
+					</div>
+				</td>
+				<!-- START BLOCK : cabecera -->
+				<td>
+					<div class="tooltip">
+						<span class='tooltiptext_up'>{NOM_VISTA}</span>
+						<input type='submit' class='cabecera' value='' style="background-image: url('content/img/vistas/{IMAGEN}');" onclick="{ONCLICK}"></input>
+					</div>
+				</td>
+				<!-- END BLOCK : cabecera -->
+				<td class="user-input-wrp">
+					<input type='text' id='b_texto' value='' class='buscar' onkeypress='lista_aves_va_detects();' autocomplete="off" required></input>
+					<span class="floating-label">Buscar</span>
+				</td>
+			</tr>
+		</table>
+	</div>
+	
+<div id='lista_aves_va_detects'>   
+	<script>
+		lista_aves_va_detects();
+	</script>
+</div>
+
+
+

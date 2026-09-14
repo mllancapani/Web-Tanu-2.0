@@ -1,0 +1,29 @@
+<input type='hidden' id='cod_usuario' value='{COD_PERSONA}'></input>
+<div>
+<legend>M&Oacute;DULOS PARA {NOM_USUARIO} ({LOGIN})</legend>
+			<!-- START BLOCK : modulos -->
+				<a href="javascript:void(0);" onclick="cargar_vista_sbm_usr('usuarios_controller/sbm_usr','{ID_MODULO}');">
+					<div class="{ASIGNARMODULOICONO}" style="background-color: {COLOR};
+															background-image: url('content/img/icono_modulo/{ICONO}');">
+						<center>
+						<div class="srv_titulo">
+							<div class="onoffswitch">
+								<input type="checkbox" class="onoffswitch-checkbox" id='mod_{ID_MODULO}' {CHECK} value='{ID_MODULO}'>
+								<label class="onoffswitch-label" for="mod_{ID_MODULO}">
+									<span class="onoffswitch-inner"></span>
+									<span class="onoffswitch-switch"></span>
+								</label>
+							</div>
+						</div>
+						<br>
+						
+						<span class='font_min'>{NOM_MODULO}</span>
+						</center>
+						<div id='caja_mod_{ID_MODULO}'></div>
+					</div>
+				</a>
+			<!-- END BLOCK : modulos -->
+</div>
+<div id='submodulos'>
+</div>
+

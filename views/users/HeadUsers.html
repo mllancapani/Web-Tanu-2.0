@@ -1,0 +1,61 @@
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+<div class="p-4">
+
+	<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-4">
+		<div class="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center">
+			<div class="relative flex-1 max-w-sm">
+				<i class='bx bx-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400'></i>
+				<input
+					type="text"
+					id="usr_buscar"
+					placeholder="Buscar por usuario, nombre o RUT..."
+					class="w-full rounded-lg border border-blue-200 py-2 pl-9 pr-3 text-sm text-blue-950 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+					onkeyup="if(event.key==='Enter'){ buscar_usuarios(); }"
+				/>
+			</div>
+			<select
+				id="usr_filtro_estado"
+				class="rounded-lg border border-blue-200 py-2 px-3 text-sm text-blue-950 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+				onchange="buscar_usuarios();"
+			>
+				<option value="1,0" selected>Activos e inactivos</option>
+				<option value="1">Solo activos</option>
+				<option value="0">Solo inactivos</option>
+				<option value="-1">Eliminados</option>
+				<option value="1,0,-1">Todos</option>
+			</select>
+			<button
+				type="button"
+				onclick="buscar_usuarios();"
+				class="inline-flex items-center justify-center gap-1 rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-blue-100"
+			>
+				<i class='bx bx-refresh'></i>
+				Actualizar
+			</button>
+		</div>
+
+		<button
+			type="button"
+			onclick="abrir_modal_nuevo();"
+			class="inline-flex items-center justify-center gap-1 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
+		>
+			<i class='bx bx-plus'></i>
+			Nuevo usuario
+		</button>
+	</div>
+
+	<div id='listado_usuarios'>
+		<script>
+			load_list_users();
+		</script>
+	</div>
+</div>
+
+<div id="modal_usuario" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+	<div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl bg-blue-50 shadow-xl">
+		<div id="modal_usuario_contenido">
+			<!-- se llena vía AJAX con FormUsuario.html -->
+		</div>
+	</div>
+</div>

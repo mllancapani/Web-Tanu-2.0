@@ -1,0 +1,25 @@
+<legend>SUBMODULOS M&Oacute;DULO: {NOM_MODULO}</legend>
+<input type='hidden' id='id_modulo_2' value='{ID_MODULO}'></input>
+<div id='scroll_min' class='scroll_min'>
+	<table class='sel_sbm' id='sel_sbm'>
+		<!-- START BLOCK : submodulos -->
+		<tr onclick="cargar_vistas_usr('{ID_SUBMODULO}');">
+			<td width='50'>
+				<div class="onoffswitch">
+					<input type="checkbox" class="onoffswitch-checkbox" id='id_submodulo_{ID_SUBMODULO}' {CHECK} value='{ID_SUBMODULO}' onclick="guardar_sbm_usuario('{ID_SUBMODULO}');" {SELEC}>
+					<label class="onoffswitch-label" for="id_submodulo_{ID_SUBMODULO}">
+						<span class="onoffswitch-inner"></span>
+						<span class="onoffswitch-switch"></span>
+					</label>
+				</div>
+			</td>
+			<td>
+				{NOM_SUBMODULO}
+			</td>
+		</tr>
+		<!-- END BLOCK : submodulos -->
+	</table>
+</div>
+<div id='lst_vista'>
+</div>
+

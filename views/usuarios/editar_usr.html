@@ -1,0 +1,38 @@
+<input type='submit' class='guardar' onclick="guardar_cuenta();" value=""></input>
+<legend>{LEGEND} CUENTA</legend>
+<input type="hidden" id="cod_usuario" value="{COD_PERSONA}"></input>
+	<table class='formulario'>
+		<tr>
+			<td rowspan='3' width='80'><img id='img_usr' src='content/img/img_usuarios/{IMGURL}' width='80'></td>
+			<th>BUSCAR</th>
+		</tr><tr>
+			<td><input type='text' id='buscar' class='buscar' onkeyup="return buscar_persona(event);" {BUSCAR_BLOQ} maxlength="5"></input></th>
+		</tr><tr>
+			<td id='box_nombre'>{NOMBRE}</th>
+		</tr><tr>
+			<th colspan='2'>CUENTA ACTIVA</th>
+		</tr><tr>
+			<td colspan='2'>
+				<div class="onoffswitch">
+					<input type="checkbox" class="onoffswitch-checkbox" id='activa' {ACTIVO} >
+					<label class="onoffswitch-label" for="activa">
+						<span class="onoffswitch-inner"></span>
+						<span class="onoffswitch-switch"></span>
+					</label>
+				</div>
+			</td>
+		</tr><tr>
+			<th colspan='2'>LOGINN</th>
+		</tr><tr>
+			<td colspan='2'><div style='float: left;'><input type='text' id='login' class='ingresar' onKeypress="if(event.keyCode==13) ingresar_usuario(); else return valida_login(event);" maxlength='20' value='{LOGIN}'></input></div><div id='estado_login' style='float: right; margin-right: 20px;'><font size='2'>(8 caracteres)</font></div></td>
+		</tr><tr>
+			<th colspan='2'>CONTRASE&Ntilde;A</th>
+		</tr><tr>
+			<td colspan='2'><input type='password' id='passwd' class='ingresar'></input></td>
+		</tr><tr>
+			<th colspan='2'>REPITA CONTRASE&Ntilde;A</th>
+		</tr><tr>
+			<td colspan='2'><input type='password' id='passwd2' class='ingresar'></input></td>
+		</tr>
+	</table>
+ 

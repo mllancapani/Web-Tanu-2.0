@@ -1,0 +1,33 @@
+<input type='hidden' id='cod_usuario' value='{COD_PERSONA}'></input>
+<legend>{LEGEND} CUENTA</legend>
+	<table class='formulario'>
+		<tr>
+			<td rowspan='8' width='100'><img id='img_usr' src='content/img/img_usuarios/{IMGURL}' width='100'></td>
+		</tr><tr>
+			<th class='izq'>NOMBRE</th>
+		</tr><tr>
+			<td class='izq' id='box_nombre'>{NOMBRE}</th>
+		</tr><tr>
+			<th class='izq'>CUENTA ACTIVA</th>
+		</tr><tr>
+			<td class='{ACTIVO}'></td>
+		</tr><tr>
+			<th class='izq'>LOGIN</th>
+		</tr><tr>
+			<td class='izq'>{LOGIN}</td>
+		</tr>
+	</table>
+<div id='scroll_min' class='scroll_min'>
+		<legend>M&Oacute;DULOS PARA {NOM_USUARIO} ({LOGIN})</legend>
+			<!-- START BLOCK : modulos -->
+				<a href="javascript:void(0);" onclick="cargar_vista_sbm_usr('usuarios/ver_submodulos.php','{ID_MODULO}');">
+					<div class="AsignarModuloIcono" style="background-color: {COLOR}; background-image: url('content/img/icono_modulo/{ICONO}');">
+						<br><br>
+						<span class='font_min'>{NOM_MODULO}</span>
+						<div id='caja_mod_{ID_MODULO}'></div>
+					</div>
+				</a>
+			<!-- END BLOCK : modulos -->
+</div>
+<div id='servicios'>
+</div>

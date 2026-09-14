@@ -1,0 +1,70 @@
+<!-- modo edición -->
+<script type="text/javascript">
+	$("#nom_vista").val('{NOM_VISTA}');
+	$("#ruta").val('{RUTA}');
+	$("#cod_tipo_vista").val('{COD_TIPO_VISTA}');
+	$("#cod_ubicacion").val('{COD_UBICACION}');
+	$("#jscript").val('{JSCRIPT}');
+	$("#icono").val('{IMAGEN}');
+	$("#img_icono").attr("src","content/img/vistas/{IMAGEN}");
+</script>
+<!-- fin modo edicion -->
+<input type='submit' class='guardar' onclick="guardar_vista('{ID_VISTA}','dialog1','lista_vistas()');" value=""></input>
+<legend>{LEGEND}</legend>
+<table class='formulario'>
+	<tr>
+		<th>HABILITADO</th><th>NOMBRE VISTA</th>
+	</tr>
+	<tr>
+		<td>
+			<div class="onoffswitch">
+				<input type="checkbox" class="onoffswitch-checkbox" id='vigente' {CHECKED} >
+				<label class="onoffswitch-label" for="vigente">
+					<span class="onoffswitch-inner"></span>
+					<span class="onoffswitch-switch"></span>
+				</label>
+			</div>
+		</td>
+		<td>
+			<input type='text' id='nom_vista' value='' />
+		</td>
+	</tr>
+	<tr>
+		<th>TIPO VISTA</th><th>RUTA</th>
+	</tr>
+	<tr>
+		<td>
+			<select id='cod_tipo_vista'>
+				<!-- START BLOCK : tipo_vistas -->
+				  <option value='{COD_TIPO_VISTA}'>{NOM_TIPO_VISTA}</option>
+				<!-- END BLOCK : tipo_vistas -->
+			</select>
+		</td>
+		<td>
+			<input type='text' id='ruta' value='' />
+		</td>
+	</tr>
+	<tr>
+		<th>UBICACI&Oacute;N</th><th>JAVA SCRIPT</th>
+	</tr>
+	<tr>
+		<td>
+			<select id='cod_ubicacion'>
+				<!-- START BLOCK : ubicaciones -->
+				  <option value='{COD_UBICACION}'>{NOM_UBICACION}</option>
+				<!-- END BLOCK : ubicaciones -->
+			</select>
+		</td>
+		<td>
+			<input type='text' id='jscript'  value=''></input>
+		</td>
+	</tr>
+	<tr>
+		<th>IMAGEN<input type='hidden' id='icono' value=''></input></th>
+	</tr>
+	<tr>
+		<td id='show_icono'>
+			<img width='40' id='img_icono' class='link' onclick="cargar_icono('dialog2','vistas');">
+		</td>
+	</tr>
+</table>

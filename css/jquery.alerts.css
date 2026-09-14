@@ -1,0 +1,70 @@
+#popup_container {
+	font-family: 'Arial';
+	min-width: 300px;
+	max-width: 500px;
+	background: #FFF;
+	border: solid 3px #365f8f;
+	color: #2f446c;
+	-moz-border-radius-topright: 1px;
+	border-top-right-radius: 1px;
+	-webkit-border-radius-topright: 1px;
+	-ms-border-radius-topright: 1px;
+
+	-moz-border-radius-topleft: 1px;
+	border-top-left-radius: 1px;
+	-webkit-border-radius-topleft: 1px;
+	-ms-border-radius-topleft: 1px;
+
+	-moz-border-radius-bottomleft: 1px;
+	border-bottom-left-radius: 1px;
+	-webkit-border-radius-bottomleft: 1px;
+	-ms-border-radius-bottomleft: 1px;
+
+	-moz-border-radius-bottomright: 1px;
+	border-bottom-right-radius: 1px;
+	-webkit-border-radius-bottomright: 1px;
+	-ms-border-radius-bottomright: 1px;
+}
+
+#popup_title {
+	font-family: 'Arial';
+	font-size: 14px;
+	font-weight: bold;
+	text-align: center;
+	padding-top: 10px;
+	color: #1d3152;
+}
+
+#popup_content {
+	background-color: #FFFFFF;
+	padding: 1em 1em;
+	margin: 0em;
+}
+
+#popup_content.alert {
+	background-color: #FFFFFF;
+}
+
+#popup_content.confirm {
+	background-color: #FFFFFF;
+}
+
+#popup_content.prompt {
+	background-color: #FFFFFF;
+}
+
+#popup_message {
+	font-family: Arial;
+	font-size: 16px;
+	color: #2e485f;
+	padding-left: 20px;
+}
+
+#popup_panel {
+	text-align: center;
+	margin: 1em 0em 0em 1em;
+}
+
+#popup_prompt {
+	margin: .5em 0em;
+}

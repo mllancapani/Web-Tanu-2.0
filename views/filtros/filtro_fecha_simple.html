@@ -1,0 +1,23 @@
+<script type="text/javascript">
+	$(document).ready(
+			function(){
+				$('#f_desde').datepicker();
+			});
+</script>
+<input type='hidden' class='reload' value=''></input>
+<input type='submit' class='deshacer' onclick="deshacer_filtro('{VARIABLE}','{DIALOG}'); {DESTINO}();" value=""></input>
+<input type='submit' class='aplicar' onclick="cerrar_popup('{DIALOG}'); {DESTINO}();" value=""></input>
+<table class='formulario' id='formulario'>
+	<tr>
+		<th>FECHA</th>
+	</tr>
+	<tr>
+		<td>
+			<input type='text' id='f_desde'  class='ingresar_fecha' value='{FDESDE}' readonly onchange="inyectar_fecha_simple('{VARIABLE}');">
+		</td>
+	</tr>
+</table>
+<!-- START BLOCK : horas_d-->
+<!-- END BLOCK : horas_d-->
+<!-- START BLOCK : horas_h-->
+<!-- END BLOCK : horas_h-->

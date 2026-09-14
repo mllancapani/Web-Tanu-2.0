@@ -1,0 +1,24 @@
+<script type="text/javascript" src="JavaScript/tanu.js?{RAND}"></script>
+<script type="text/javascript">
+	load_menus_module('{MODULE_ID}');
+</script>
+
+<div id="titulo_ayuda" class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 shadow-sm">
+	<div class="flex flex-wrap items-center gap-2">
+		<i class='bx bx-grid-alt text-xl text-blue-600'></i>
+		<h1 class="text-base font-semibold text-blue-950">{MODULE_NAME}</h1>
+		<span class="text-slate-300">/</span>
+		<span id="menu_name" class="text-sm font-medium text-blue-700">Menú {MENU_NAME}</span>
+	</div>
+	<button type="button" onclick="open_menu_module();"
+		class="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:border-blue-300 hover:bg-blue-100 hover:text-blue-700">
+		<i class='bx bx-menu-alt-left'></i>
+		<span>Menú</span>
+	</button>
+</div>
+
+<div id='head_module_menu'>
+	<script>
+		load_menu("{MVC_ROUTE}","{MENU_NAME}","{MODULE_MENU_ID}");
+	</script>
+</div>

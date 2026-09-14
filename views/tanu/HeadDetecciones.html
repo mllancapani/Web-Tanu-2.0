@@ -1,0 +1,21 @@
+<div class="p-4">
+	<div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+		<div>
+			<h2 class="text-sm font-semibold text-blue-950">Detecciones</h2>
+			<p class="text-xs text-slate-400">Últimas detecciones registradas por los Tanu.</p>
+		</div>
+		<div class="flex items-center gap-2">
+			<button type="button" onclick="load_list_detecciones();"
+				class="inline-flex items-center justify-center gap-1 rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-blue-100/70">
+				<i class='bx bx-refresh'></i>
+				Actualizar
+			</button>
+		</div>
+	</div>
+
+	<div id='listado_detecciones'>
+		<script>
+			load_list_detecciones();
+		</script>
+	</div>
+</div>

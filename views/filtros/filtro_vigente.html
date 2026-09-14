@@ -1,0 +1,27 @@
+<legend></legend>
+<table class='normal' id='normal'>
+	<thead>
+		<tr>
+			<th class='sin_filtro'>{TITULO}</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td class='neutro_td_izq'>
+			<input type='radio' id='f_codigo' {CHECK_RADIO_-99} onclick="inyectar_radio('{JS_VARIABLE}','-99','{JS_DIALOG}'); cerrar_popup('{JS_DIALOG}'); {JS_DESTINO}();"></input>&nbsp;TODOS LOS REGISTROS</td>
+		</tr>
+		<tr>
+			<td class='vigente_td_izq'>
+				<input type='radio' id='f_codigo' {CHECK_RADIO_1} onclick="inyectar_radio('{JS_VARIABLE}','1','{JS_DIALOG}'); cerrar_popup('{JS_DIALOG}'); {JS_DESTINO}();"></input>&nbsp;VIGENTE</td>
+		</tr>
+		<tr>
+			<td class='no_vigente_td_izq'>
+				<input type='radio' id='f_codigo' {CHECK_RADIO_0} onclick="inyectar_radio('{JS_VARIABLE}','0','{JS_DIALOG}'); cerrar_popup('{JS_DIALOG}'); {JS_DESTINO}();"></input>&nbsp;NO VIGENTE
+			</td>
+		</tr>
+	</tbody>
+</table>
+<!-- START BLOCK : horas_d-->
+<!-- END BLOCK : horas_d-->
+<!-- START BLOCK : horas_h-->
+<!-- END BLOCK : horas_h-->

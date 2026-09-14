@@ -1,0 +1,26 @@
+<script type="text/javascript">
+	$(document).keyup(function(e){
+	    if(e.which==27) {
+	        cerrar_popup('{JS_DIALOG}');
+	    }
+	});
+</script>
+<input type='submit' class='deshacer' onclick="deshacer_filtro('{JS_VARIABLE}','{JS_DIALOG}'); {JS_DESTINO}();" value=""></input>
+<input type='submit' class='aplicar' onclick="cerrar_popup('{JS_DIALOG}'); {JS_DESTINO}();" value=""></input>
+<legend>
+	<b>{JS_TITULO}</b>
+	<table>
+		<td>
+			<input type='text' id='f_texto' value='Buscar...' class='buscar' onclick="$('#f_texto').val('');" onkeypress="if(event.keyCode==13) cargar_lineas('{JS_VARIABLE}','{JS_TIPO}','{JS_DIALOG}');"></input>
+		</td>
+	</table>
+</legend>
+<div id='f_lineas_{JS_DIALOG}'>
+	<script type="text/javascript">
+		cargar_lineas('{JS_VARIABLE}','{JS_TIPO}','{JS_DIALOG}');
+	</script>
+</div>
+<!-- START BLOCK : horas_d-->
+<!-- END BLOCK : horas_d-->
+<!-- START BLOCK : horas_h-->
+<!-- END BLOCK : horas_h-->

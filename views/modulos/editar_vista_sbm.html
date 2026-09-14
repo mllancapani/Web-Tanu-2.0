@@ -1,0 +1,90 @@
+<script type="text/javascript">
+	$("#id_submodulo_n").val('{ID_SUBMODULO}');
+	$("#id_vista").val('{ID_VISTA}');
+	$("#id_vista_padre").val('{ID_VISTA_PADRE}');
+	$("#cod_tipo_ventana").val('{COD_TIPO_VENTANA}');
+	$("#capa").val('{CAPA}');
+	$("#js_destino").val('{JS_DESTINO}');
+</script>
+<input type='submit' class='guardar' onclick="guardar_vista_sbm('{ID_VISTA_SBM}','dialog1','lista_vistas_sbm()');" value=""></input>
+<legend>{LEGEND}</legend>
+<table class='formulario'>
+	<tr>
+		<th>HABILITADO</th><th>M&Oacute;DULO / SUB-M&Oacute;DULO </th>
+	</tr>
+	<tr>
+		<td>
+			<div class="onoffswitch">
+				<input type="checkbox" class="onoffswitch-checkbox" id='vigente' {ACTIVO} >
+				<label class="onoffswitch-label" for="vigente">
+					<span class="onoffswitch-inner"></span>
+					<span class="onoffswitch-switch"></span>
+				</label>
+			</div>
+		</td>
+		<td>
+			<select id='id_submodulo_n' onchange="carga_vistas_disp();">
+				<option value='0'></option>
+				<!-- START BLOCK : submodulos -->
+				  <option value='{ID_SUBMODULO}'>{NOM_SUBMODULO}</option>
+				<!-- END BLOCK : submodulos -->
+			</select>
+		</td>
+	</tr>
+	</table>
+	<div id='box_vistas'>
+		<input type="hidden" id="id_vista" value="0">
+		<input type="hidden" id="id_vista_padre" value="0">
+	</div>
+	<table class='formulario'>
+	<tr>
+		<th>TIPO VENTANA</th><th>JAVA SCRIPT DESTINO</th>
+	</tr>
+	<tr>
+		<td>
+			<select id='cod_tipo_ventana'>
+				<!-- START BLOCK : tipo_ventanas -->
+      			<option value='{COD_TIPO_VENTANA}'>{NOM_TIPO_VENTANA}</option>
+      			<!-- END BLOCK : tipo_ventanas -->
+			</select>
+		</td>
+		<td>
+			<input type='text' id='js_destino'  class='ingresar' value=''></input>
+		</td>
+	</tr>
+	<tr>
+		<th>CAPA</th><th>AUTO TAMA&Ntilde;O</th>
+	</tr>
+	<tr>
+		<td>
+			<select id='capa'>
+				<option value='0'></option>
+      			<option value='1'>1</option>
+      			<option value='2'>2</option>
+      			<option value='3'>3</option>
+      			<option value='4'>3</option>
+      			<option value='5'>3</option>
+			</select>
+		</td>
+		<td>
+			<div class="onoffswitch">
+				<input type="checkbox" class="onoffswitch-checkbox" id='auto_dimension' {AUTO_ACTIVO} >
+				<label class="onoffswitch-label" for="auto_dimension">
+					<span class="onoffswitch-inner"></span>
+					<span class="onoffswitch-switch"></span>
+				</label>
+			</div>
+		</td>
+	</tr>
+	<tr>
+		<th>ANCHO</th><th>ALTO</th>
+	</tr>
+	<tr>
+		<td>
+			<input type='text' id='ancho' class='ingresar' value='' disabled></input>
+		</td>
+		<td>
+			<input type='text' id='alto' class='ingresar' value='' disabled></input>
+		</td>
+	</tr>
+</table>

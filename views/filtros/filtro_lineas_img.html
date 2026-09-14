@@ -1,0 +1,33 @@
+<div id="stick_filtro" class="scroll_filtro">
+	<table class='normal'>
+		<thead>
+			<tr>
+				<th class='sin_filtro' colspan='2'>
+					<input type='checkbox' id='todos' onclick="seleccionar_todos_o_ninguno();"></input>
+				</th>
+				<th class='sin_filtro'>{TITULO}</th>
+			</tr>
+		</thead>
+		<tbody>
+			<!-- START BLOCK : lineas -->
+			<tr>
+				<td class='{STYLE}'>
+					<input type='checkbox' id='f_codigo' value='{CODIGO}' {CHECKED}
+					onclick="actualizar_filtro('{VARIABLE}');"></input>
+				</td>
+				<td class='{STYLE}'>
+					<input type="submit" class="perfil_l" 
+					style="background-image: url('{IMGURL}');"
+					onclick="cargar_popup_perfil('{CODIGO}','{DIALOG}');" 
+					value="">
+				</td>
+				<td class='{STYLE_I}'>{NOMBRE}</td>
+			</tr>
+			<!-- END BLOCK :  lineas -->
+		</tbody>
+	</table>
+</div>
+<!-- START BLOCK : horas_d-->
+<!-- END BLOCK : horas_d-->
+<!-- START BLOCK : horas_h-->
+<!-- END BLOCK : horas_h-->

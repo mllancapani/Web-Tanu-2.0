@@ -1,0 +1,16 @@
+<input type='submit' class='cerrar' onclick="js_cerrar_popup();" value=""></input>
+<legend>LISTADO DE USUARIOS QUE USAN EL SERVICIO {TITULO}</legend>
+<table>
+<TH>VER</TH><th>LOGIN</TH><TH>NOMBRE</TH><TH>AREA</TH><TH>ESTADO</TH></tr>
+	  <!-- START BLOCK : usuarios -->
+		<tr>
+		<td class='imagen'><a href="javascript:void(0);" onclick='cargar_popup_codigo("personas/detalle_persona.php","600px","400","{CODPERSONA}");'>
+		<img src='content/img/img_usuarios/{IMGURL}' width='16'></img></a></td>
+		<td class='izq'>{LOGIN}</td>
+		<td class='izq'>{NOMBRE}</td>
+		<td class='izq'>{COD_CCO} {CCO}</td>
+		<td><img src='content/img/{IMGACTIVA}' width='14'></img></td>
+		</tr>
+	 <!-- END BLOCK : usuarios -->
+</table>
+

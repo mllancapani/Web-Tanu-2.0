@@ -1,0 +1,57 @@
+<div class="overflow-x-auto rounded-lg border border-blue-200 bg-blue-50">
+	<table class="min-w-full divide-y divide-blue-100 text-sm">
+		<thead class="bg-blue-100/70">
+			<tr>
+				<th class="px-3 py-2 text-left font-semibold text-slate-600">N°</th>
+				<th class="px-3 py-2 text-left font-semibold text-slate-600">Usuario</th>
+				<th class="px-3 py-2 text-left font-semibold text-slate-600">Nombres</th>
+				<th class="px-3 py-2 text-left font-semibold text-slate-600">Apellido paterno</th>
+				<th class="px-3 py-2 text-left font-semibold text-slate-600">Apellido materno</th>
+				<th class="px-3 py-2 text-left font-semibold text-slate-600">Estado</th>
+				<th class="px-3 py-2 text-right font-semibold text-slate-600">Acciones</th>
+			</tr>
+		</thead>
+		<tbody class="divide-y divide-blue-100">
+			<!-- START BLOCK : list -->
+			<tr class="{FILA_OPACA} hover:bg-blue-100" data-user-id="{USER_ID}">
+				<td class="px-3 py-2 text-slate-500">{NRO}</td>
+				<td class="px-3 py-2 font-medium text-blue-950">{USUARIO}{MASTER_BADGE}</td>
+				<td class="px-3 py-2 text-slate-600">{NOMBRES}</td>
+				<td class="px-3 py-2 text-slate-600">{APELLIDO_PATERNO}</td>
+				<td class="px-3 py-2 text-slate-600">{APELLIDO_MATERNO}</td>
+				<td class="px-3 py-2">{ESTADO_BADGE}</td>
+				<td class="px-3 py-2">
+					<div class="flex items-center justify-end gap-1">
+						<button type="button" title="Editar" onclick="abrir_modal_editar('{USER_ID}');"
+							class="rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-blue-600">
+							<i class='bx bx-edit-alt text-base'></i>
+						</button>
+						<button type="button" title="Restablecer contraseña" onclick="resetear_password('{USER_ID}');"
+							class="rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-amber-600">
+							<i class='bx bx-key text-base'></i>
+						</button>
+						<button type="button" title="{ESTADO_ACCION_TITULO}" onclick="cambiar_estado('{USER_ID}','{ESTADO_ACCION_VALOR}');"
+							class="rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-emerald-600">
+							<i class='{ESTADO_ACCION_ICONO} text-base'></i>
+						</button>
+						<button type="button" title="Eliminar" onclick="eliminar_usuario('{USER_ID}');"
+							class="rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-rose-600">
+							<i class='bx bx-trash text-base'></i>
+						</button>
+					</div>
+				</td>
+			</tr>
+			<!-- END BLOCK : list -->
+		</tbody>
+	</table>
+</div>
+
+<div id="usr_lista_vacia" class="hidden py-10 text-center text-sm text-slate-400">
+	No se encontraron usuarios con ese criterio.
+</div>
+
+<script>
+	if ($('#listado_usuarios tbody tr').length === 0) {
+		$('#usr_lista_vacia').removeClass('hidden');
+	}
+</script>

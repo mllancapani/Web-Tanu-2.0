@@ -1,0 +1,98 @@
+<script type="text/javascript">
+		$(document).ready(
+			function(){
+				$('#fecha_nac').datepicker({changeMonth: true,changeYear: true, yearRange: '-50:+0'});
+				$('#fecha_contrato').datepicker();
+		});
+</script>
+<input type='submit' class='guardar' onclick="guardar_datos_persona();" value=""></input>
+<legend>{LEGEND}</legend>
+<div class='scroll_max' id='scroll_max'>
+	<input type='hidden' id='cod_persona' value='{COD_PERSONA}'></input>
+	<table class='formulario'>
+		<tr>
+			<th colspan='2'>VIGENTE</th><th colspan='2'>FECHA NAC.</th>
+		</tr>
+		<tr>
+			<td colspan='2'>
+				<div class="onoffswitch">
+					<input type="checkbox" class="onoffswitch-checkbox" id='cod_estado_prs' {ACTIVO} >
+					<label class="onoffswitch-label" for="cod_estado_prs">
+						<span class="onoffswitch-inner"></span>
+						<span class="onoffswitch-switch"></span>
+					</label>
+				</div>
+			</td>
+			<td colspan='2'>
+				<input id='fecha_nac' type='text' value='{FEC_NAC}'readonly class='ingresar_fecha'></input>
+			</td>
+		</tr>
+		<tr>
+			<th colspan='4'>RUT</th>
+		</tr>
+		<tr>
+			<td colspan='4'>
+				<input type='text' id='rut' size='9' onkeypress="return getDV(event);" maxlength='8' value='{RUT}' autocomplete="off"></input>-<input type='text' id='dv' size='2' disabled value='{DV}'></input>
+			</td>
+		</tr>
+		<tr>
+			<th colspan='4'>NOMBRES</th>
+		</tr>
+		<tr>
+			<td colspan='4'>
+				<span class='hotspot' onmouseover='tooltip.show("Ingrese primer nombre de la persona");' onmouseout='tooltip.hide();'>
+					<input type='text' id='nombre' value='{NOMBRE}' size='30'></input>
+				</span>
+			</td>
+		</tr>
+		<tr>
+			<th colspan='4'>APELLIDOS</th>
+		</tr>
+		<tr>
+			<td colspan='4'>
+				<input type='text' id='apellidos' value='{APELLIDOS}' size='30'></input>
+			</td>
+		</tr>
+		<tr>
+			<th colspan='2'>NACIONALIDAD</th><th colspan='2'>CIUDAD DE NAC.</th>
+		</tr>
+		<tr>
+			<td>
+				<input type='text' id='texto_pais_nac' value='' onkeypress="cargar_paises(event,'nac');" maxlength='3' size='3'></input>
+				<input type='hidden' id='cod_pais_nac' value='{COD_PAIS_NAC}'></input>
+			</td>
+			<td id='box_pais_nac'>
+				<img src='content/img/banderas/{ISO_NAC}.png'>
+			</td>
+			<td>
+				<input type='text' id='texto_ciudad_nac' onkeypress="cargar_ciudades(event,'nac');" maxlength='3' size='3'></input>
+				<input type='hidden' id='cod_ciudad_nac' value='{COD_CIUDAD_NAC}'></input>
+			</td>
+			<td id='box_ciudad_nac'>{NOM_CIUDAD_NAC}</td>
+		</tr>
+		<tr>
+			<th colspan='2'>PAIS DE RES.</th><th colspan='2'>CIUDAD DE RES.</th>
+		</tr>
+		<tr>
+			<td>
+				<input type='text' id='texto_pais_res' onkeypress="cargar_paises(event,'res');" maxlength='3' size='3' class='ingresar_min'></input>
+				<input type='hidden' id='cod_pais_res' value='{COD_PAIS_RES}'></input>
+			</td>
+			<td id='box_pais_res'>
+				<img src='content/img/banderas/{ISO_RES}.png'>
+			</td>
+			<td>
+				<input type='text' id='texto_ciudad_res' onkeypress="cargar_ciudades(event,'res');" maxlength='3' size='3' class='ingresar_min'></input>
+				<input type='hidden' id='cod_ciudad_res' value='{COD_CIUDAD_RES}'></input>
+			</td>
+			<td id='box_ciudad_res'>{NOM_CIUDAD_RES}</td>
+		</tr>
+		<tr>
+			<th colspan='4'>DIRECCI&Oacute;N</th>
+		</tr>
+		<tr>
+			<td colspan='4'><input type='text' id='direccion' value='{DIRECCION}' size='32'></input></td>
+		</tr>
+		</table>
+	</div>
+

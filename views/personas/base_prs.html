@@ -1,0 +1,37 @@
+	<div id='filtros' class='filtros'>
+		<table>
+			<tr>
+				<td>
+					<div class="tooltip">
+						<span class='tooltiptext_up'>ACTUALIZAR CON FILTROS ACTUALES</span>
+						<input type='submit' class='recargar' value='' onclick='cargar_personas();'></input>
+					</div>
+				</td>
+				<!-- START BLOCK : cabecera -->
+				<td>
+					<div class="tooltip">
+						<span class='tooltiptext_up'>{NOM_VISTA}</span>
+						<input type='submit' class='cabecera' value='' style="background-image: url('content/img/vistas/{IMAGEN}');" onclick="{ONCLICK}"></input>
+					</div>
+				</td>
+				<!-- END BLOCK : cabecera -->
+				<td class="user-input-wrp">
+					<input type='text' id='b_texto' value='' class='buscar' onkeypress='cargar_personas();' autocomplete="off" required></input>
+					<span class="floating-label">Buscar</span>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<input id='b_cod_persona' type='hidden' value='-99'></input>
+	<input id='b_cod_cargo' type='hidden' value='-99'></input>
+	<input id='b_cod_prs_calidad' type='hidden' value='-99'></input>
+	<input id='b_cod_estado' type='hidden' value='1,0'></input>
+	<input id='b_cod_cco' type='hidden' value='-99'></input>
+<div id='lst_personas'>   
+	<script>
+		cargar_personas();
+	</script>
+</div>
+
+
+

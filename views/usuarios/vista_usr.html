@@ -1,0 +1,56 @@
+<div id='popup_vistas'>
+<legend>
+	 VISTAS PARA SUBMODULO: {NOM_SUBMODULO}
+</legend>
+<input type='hidden' id='id_submodulo_a' value='{ID_SUBMODULO}'></input>
+<table>
+			<tr>
+				<td>
+					<div class="onoffswitch_left">
+						<input type="checkbox" class="onoffswitch-checkbox" id='es_full' onclick="seleccionar_todas_las_vistas(); guardar_vista_usuario();">
+						<label class="onoffswitch-label" for="es_full">
+							<span class="onoffswitch-inner"></span>
+							<span class="onoffswitch-switch"></span>
+						</label>
+					</div>
+					SELECCIONAR TODO
+				</td>
+			</tr>
+		</table>
+	<div class='filtros'>
+		<table>
+			<!-- START BLOCK : cabecera -->
+			<tr>
+				<td class='menu_item' style="background-image: url('content/img/vistas/{IMAGEN}');">
+					<div class="onoffswitch_left">
+						<input type="checkbox" class="onoffswitch-checkbox" id='id_vista_{ID_VISTA}' onclick="guardar_vista_usuario();" value='{ID_VISTA}' {CHECK_VISTA}>
+						<label class="onoffswitch-label" for="id_vista_{ID_VISTA}">
+							<span class="onoffswitch-inner"></span>
+							<span class="onoffswitch-switch"></span>
+						</label>
+					</div>
+					{NOM_VISTA}
+				</td>
+			</tr>
+			<!-- END BLOCK : cabecera -->
+		</table>
+	</div>
+	<div id='scroll_min' class='scroll_min'>
+		<table>
+			<!-- START BLOCK : lineas -->
+			<tr>
+				<td class='menu_item' style="background-image: url('content/img/vistas/{IMAGEN}');">
+					<div class="onoffswitch_left">
+						<input type="checkbox" class="onoffswitch-checkbox" id='id_vista_{ID_VISTA}' onclick="guardar_vista_usuario();" value='{ID_VISTA}' {CHECK_VISTA}>
+						<label class="onoffswitch-label" for="id_vista_{ID_VISTA}">
+							<span class="onoffswitch-inner"></span>
+							<span class="onoffswitch-switch"></span>
+						</label>
+					</div>
+					{NOM_VISTA}
+				</td>
+			</tr>
+			<!-- END BLOCK : lineas -->
+		</table>
+	</div>
+</div>

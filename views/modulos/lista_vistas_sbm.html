@@ -1,0 +1,71 @@
+<legend>
+	<!-- START BLOCK : totales -->
+	<table>
+		<tr>
+			<td>TOTAL</td><th>: {TOTAL}</th>
+		</tr>
+	</table>
+	<!-- END BLOCK : totales -->
+</legend>
+<div class='scroll'>
+	<table id='normal' class='normal'>
+		<thead>
+			<tr>
+				<th class='th_filtro'>
+					<input type='submit' value='' id="th_vigente" class='filtro_no_apl' 
+						onclick="cargar_filtro('id_vista','ESTADO','1','5','lista_vistas_sbm');">
+				</th>
+				<th class="th_left">EST</th>
+				<th class='th_filtro'>
+					<input type='submit' value='' id="th_id_modulo" class='filtro_no_apl' 
+						onclick="cargar_filtro('id_modulo','M&Oacute;DULO','1','0','lista_vistas_sbm');">
+				</th>
+				<th class="th_left">
+					M&Oacute;DULO
+				</th>
+				<th class='th_filtro'>
+					<input type='submit' value='' id="th_id_submodulo" class='filtro_no_apl' 
+						onclick="cargar_filtro('id_submodulo','SUB-M&Oacute;DULO','1','0','lista_vistas_sbm');">
+				</th>
+				<th class="th_left">
+					SUB-M&Oacute;DULO
+				</th>
+				<th class='th_filtro'>
+					<input type='submit' value='' id="th_id_vista" class='filtro_no_apl' 
+						onclick="cargar_filtro('id_vista','VISTA','1','0','lista_vistas_sbm');">
+				</th>
+				<th class="th_left">NOMBRE VISTA</th>
+				<th class='th_filtro'>
+					<input type='submit' value='' id="th_cod_tipo_vista" class='filtro_no_apl' 
+						onclick="cargar_filtro('cod_tipo_vista','TIPO VISTA','1','0','lista_vistas_sbm');">
+				</th>
+				<th class="th_left">
+					TIPO VISTA
+				</th>
+			</tr>
+		</thead>
+		<tbody>
+		<!-- START BLOCK : vistas -->
+			<tr oncontextmenu="return cargar_popup_menu('{ID_VISTA_SBM}','ASOCIA {NOM_VISTA}')" id="tr_menu_{ID_VISTA_SBM}">
+				<td class='{STYLE_E}' id='{STYLE_E}' colspan="2"></td>
+				<td class='{STYLE_I}' colspan="2">
+					<input type='hidden' id='l_id_modulo' value="{NOM_MODULO}|{ID_MODULO}">
+					{NOM_MODULO}
+				</td>
+				<td class='{STYLE_I}' colspan="2">
+					<input type='hidden' id='l_id_submodulo' value="{NOM_SUBMODULO}|{ID_SUBMODULO}">
+					{NOM_SUBMODULO}
+				</td>
+				<td class='{STYLE_I}' colspan="2">
+					<input type='hidden' id='l_id_vista' value="{NOM_VISTA}|{ID_VISTA}">
+					{NOM_VISTA}
+				</td>
+				<td class='{STYLE_I}' colspan="2">
+					<input type='hidden' id='l_cod_tipo_vista' value="{NOM_TIPO_VISTA}|{COD_TIPO_VISTA}">
+					{NOM_TIPO_VISTA}
+				</td>			
+			</tr>
+		<!-- END BLOCK : vistas -->
+	</tbody>
+	</table>
+</div>

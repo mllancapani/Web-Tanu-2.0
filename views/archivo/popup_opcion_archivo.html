@@ -1,0 +1,27 @@
+<legend>
+	<table>
+		<tr>
+			<td>ARCHIVO <b>{NOM_ARCHIVO}</b> ELIGA UNA OPCI&Oacute;N</td>
+		</tr>
+	</table>
+</legend>
+	<table class='formulario'>
+		<tr>
+			<th class='centro'>DESCARGAR EN <br>ESTE EQUIPO</th>
+			<th class='centro'>ENVIAR POR MAIL A:<br>{MAIL}</th>
+		</tr>
+		<tr>
+			<td class='centro'>
+				<br>
+				<a href="{RUTA}/{NOM_ARCHIVO}" download="{NOM_ARCHIVO}">
+					<input type='submit'  value='' class='descargar_archivo' onclick="$('#dialog{CAPA}').dialog('close');">
+				</a>
+				<br>
+			</td>
+			<td class='centro'>
+				<br>
+				<input type='submit'  value='' class='enviar_por_mail' onclick="enviar_por_mail('{NOM_ARCHIVO}','{MAIL}'); $('#dialog{CAPA}').dialog('close');">
+				<br>
+			</td>
+		</tr>
+	</table>

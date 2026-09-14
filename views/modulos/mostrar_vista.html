@@ -1,0 +1,79 @@
+<input type='submit' class='cerrar' onclick="js_cerrar_popup();" value=""></input>
+<legend>{LEGEND} FUNCI&Oacute;N SERVICIO</legend>
+<table class='formulario'>
+	<tr>
+		<th>HABILITADO</th><th>SERVICIO (M&Oacute;DULO)</th>
+	</tr>
+	<tr>
+		<td>
+			<input type='checkbox' disabled {ACTIVO} ></input>
+		</td>
+		<td>
+			<select disabled>
+				<!-- START BLOCK : servicios -->
+				  <option value='{ID_SERVICIO}' {OPC_SRV}>{NOM_SERVICIO}</option>
+				<!-- END BLOCK : servicios -->
+			</select>
+		</td>
+	</tr>
+	<tr>
+		<th>FUNCI&Oacute;N</th><th>DESTINO</th>
+	</tr>
+	<tr>
+		<td>
+			<select disabled>
+				<!-- START BLOCK : funciones -->
+				  <option value='{COD_FUNCION}' {OPC_FNC}>{NOM_FUNCION}</option>
+				<!-- END BLOCK : funciones -->
+			</select>
+		</td>
+		<td>
+			<select disabled>
+				  <!-- START BLOCK : destinos -->
+				  <option value='{COD_DEST}' {OPC_DEST} onclick="{ONCLICK_DEST}">{NOM_DEST}</option>
+				<!-- END BLOCK : destinos -->
+			</select>
+		</td>
+	</tr>
+	<tr>
+		<th colspan='2'>RUTA</th>
+	</tr>
+	<tr>
+		<td colspan='2'>
+			{RUTA}
+		</td>
+	</tr>
+	<tr>
+		<th colspan='2'>JAVA SCRIPT</th>
+	</tr>
+	<tr>
+		<td colspan='2'>
+			{JSCRIPT}
+		</td>
+	</tr>
+	<tr>
+		<th colspan='2'>ESTILO</th>
+	</tr>
+	<tr>
+		<td colspan='2'>
+			{ESTILO}
+		</td>
+	</tr>
+	<tr>
+		<th colspan='2'>ANCHO</th>
+	</tr>
+	<tr>
+		<td colspan='2'>
+			{ANCHO}
+		</td>
+	</tr>
+	<tr>
+		<th colspan='2'>ALTO</th>
+	</tr>
+	<tr>
+		<td colspan='2'>
+			{ALTO}
+		</td>
+	</tr>
+</table>
+

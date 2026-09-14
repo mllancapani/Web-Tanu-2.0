@@ -1,0 +1,27 @@
+<script type="text/javascript" src="js/modulos.js?{RAND}"></script>
+<script type="text/javascript">
+	cargar_popup_submodulos('{MODULE_ID}');
+</script>
+<div class="topbar">
+	<div class="titulo_ayuda" id="titulo_ayuda">
+		<table class="tabla_void" id="tabla_void">
+			<tr>
+				<td class="class_h3">
+					{MODULE_NAME} (Menú {MENU_NAME})
+					<input type='hidden' id='vista_ini' value='{VISTA_INICIAL}'></input>
+					<input type='hidden' id='id_submodulo_ini' value='{ID_SBM_INICIAL}'></input>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="toggle-btn">
+		<!--input type='submit' class="ico_ayuda" onclick="{ONCLIC_HELP}" value='' {BLOQ} -->
+		<input type='submit' class='recargar_menu' onclick='recargar_submodulo();' value=''>
+		<input type='submit' class='opciones' onclick="abrir_popup_submodulo();" value='MENU'>
+	</div>
+</div>
+<div id='base_submodulo'>   
+	<!--script>
+		cargar_submodulo("{VISTA_INICIAL}","{ID_SBM_INICIAL}");
+	</script-->
+</div>

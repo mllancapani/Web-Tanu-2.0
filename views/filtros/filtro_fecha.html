@@ -1,0 +1,31 @@
+<script type="text/javascript">
+	$(document).ready(
+			function(){
+				$('#f_desde').datepicker();
+				$('#f_hasta').datepicker();
+			});
+</script>
+<input type='submit' class='deshacer' onclick="deshacer_filtro('{VARIABLE}','{DIALOG}'); {DESTINO}();" value=""></input>
+<input type='submit' class='aplicar' onclick="cerrar_popup('{DIALOG}'); {DESTINO}();" value=""></input>
+<table class='formulario'>
+	<tr>
+		<th>DESDE</th>
+	</tr>
+	<tr>
+		<td>
+			<input type='text' id='f_desde' class='ingresar_fecha' value='{FDESDE}' readonly onchange="$('#f_hasta').val($('#f_desde').attr('value')); inyectar_fecha('{VARIABLE}');">
+		</td>
+	</tr>
+	<tr>
+		<th>HASTA</th>
+	</tr>
+	<tr>
+		<td>
+			<input type='text' id='f_hasta' class='ingresar_fecha' value='{FHASTA}' readonly onchange="inyectar_fecha('{VARIABLE}');">
+		</td>
+	</tr>
+</table>
+<!-- START BLOCK : horas_d-->
+<!-- END BLOCK : horas_d-->
+<!-- START BLOCK : horas_h-->
+<!-- END BLOCK : horas_h-->

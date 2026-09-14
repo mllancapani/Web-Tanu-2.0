@@ -1,0 +1,74 @@
+<script type="text/javascript">
+	$("#cod_cco").val('{COD_CCO}');
+	$("#id_supermodulo").val('{ID_SUPERMODULO}');
+	$("#icono").val('{ICONO}');
+	$("#img_icono").attr("src","content/img/vistas/{ICONO}");
+</script>
+<input type='submit' class='guardar' onclick="guardar_modulo('{ID_MODULO}');" value=""></input>
+<legend>{LEGEND}</legend>
+	<table class='formulario'>
+		<tr>
+			<th>HABILITADO</th>
+		</tr>
+		<tr>
+			<td>
+				<div class="onoffswitch">
+					<input type="checkbox" class="onoffswitch-checkbox" id='vigente' {VARCHECKED} >
+					<label class="onoffswitch-label" for="vigente">
+						<span class="onoffswitch-inner"></span>
+						<span class="onoffswitch-switch"></span>
+					</label>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<th>T&Iacute;TULO</th>
+		</tr>
+		<tr>
+			<td><input type='text' id='nom_modulo' maxlength='250' value='{NOM_MODULO}' size='28'></input></td>
+		</tr>
+		<tr>
+			<th>DESCRIPCI&Oacute;N</th>
+		</tr>
+		<tr>
+			<td><input type='text' id='descripcion' maxlength='250' value='{DESCRIPCION}' size='28'></input></td>
+		</tr>
+		<tr>
+			<th>RUTA</th>
+		</tr>
+		<tr>
+			<td><input type='text'id='url' maxlength='250' value='{URL}' size='28'></input></td>
+		</tr>
+		<tr>
+			<th>SUPER M&Oacute;DULO</th>
+		</tr>
+		<tr>
+			<td>
+				<select id='id_supermodulo'>
+					<!-- START BLOCK : supermodulos -->
+					  <option value='{ID_SUPERMODULO}'>{NOM_SUPERMODULO}</option>
+					<!-- END BLOCK : supermodulos -->
+				</select>
+			</td>
+		</tr>	
+		<tr>
+			<th>&Aacute;MBITO</th>
+		</tr>
+		<tr>
+			<td>
+				<select id='cod_cco'>
+					<!-- START BLOCK : ccos -->
+					  <option value='{COD_CCO}'>{NOM_CCO}</option>
+					<!-- END BLOCK : ccos -->
+				</select>
+			</td>
+		</tr>	
+		<tr>
+		<th>ICONO<input type='hidden' id='icono' value=''></input></th>
+	</tr>
+	<tr>
+		<td id='show_icono'>
+			<img width='40' id='img_icono' class='link' onclick="cargar_icono('dialog2','icono_modulo');">
+		</td>
+	</tr>
+	</table>
